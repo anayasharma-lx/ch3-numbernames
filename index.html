@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Number Names — Ganita Prakash Grade 8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f4f0;--surface:#fff;--surface2:#f0ede8;--border:#d8d4cc;
+  --text:#1a1814;--text2:#5a5650;--text3:#9a958e;
+  --blue:#2c5f9e;--red:#c0392b;--green:#1a7a4a;--orange:#e08020;
+  --font:'DM Sans',-apple-system,sans-serif;--mono:'DM Mono',ui-monospace,monospace;
+}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;line-height:1.5}
+.page{max-width:860px;margin:0 auto;padding:28px 20px}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:5px}
+.title{font-size:22px;font-weight:700;margin-bottom:5px}
+.subtitle{font-size:14px;color:var(--text2);margin-bottom:22px;max-width:560px;line-height:1.5}
+.card{background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:22px;margin-bottom:16px}
+
+/* Number input section */
+.input-area{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px}
+.inp-wrap{display:flex;flex-direction:column;gap:4px}
+.inp-wrap label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text3)}
+.num-input{padding:10px 16px;border:1.5px solid var(--border);border-radius:9px;font-family:var(--mono);font-size:22px;font-weight:700;background:var(--surface);color:var(--text);outline:none;width:280px;letter-spacing:.04em}
+.num-input:focus{border-color:var(--blue)}
+.btn{padding:8px 18px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;color:var(--text);background:var(--surface);cursor:pointer;font-family:var(--font);transition:all .12s;align-self:flex-end}
+.btn:hover{border-color:var(--text)}
+.btn.go{background:var(--blue);border-color:var(--blue);color:#fff}
+.preset-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px;align-items:center}
+.preset-lbl{font-size:12px;color:var(--text3);font-weight:500}
+.psc{padding:4px 10px;border:1.5px solid var(--border);border-radius:7px;font-family:var(--mono);font-size:12.5px;background:var(--surface);color:var(--text2);cursor:pointer;transition:all .1s}
+.psc:hover{border-color:var(--blue);color:var(--blue)}
+.psc.active{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* THE MAIN DIGIT DISPLAY */
+.digit-stage{background:var(--surface2);border:1.5px solid var(--border);border-radius:12px;padding:20px 16px;margin-bottom:14px;overflow-x:auto}
+
+/* Digit cells */
+.digits-wrap{display:flex;justify-content:center;gap:0;margin-bottom:18px;min-width:400px}
+.digit-cell{display:flex;flex-direction:column;align-items:center;position:relative;min-width:38px}
+.digit-comma{width:10px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-family:var(--mono);font-size:24px;font-weight:700;color:var(--text3);line-height:1;margin-top:auto;height:44px}
+.d-num{font-family:var(--mono);font-size:28px;font-weight:700;line-height:1;transition:color .2s;width:38px;text-align:center}
+.d-power{font-family:var(--mono);font-size:10px;color:var(--text3);margin-top:3px;text-align:center;height:14px}
+.d-value{font-family:var(--mono);font-size:9px;color:var(--text3);margin-top:1px;height:12px;text-align:center;white-space:nowrap}
+
+/* Bracket / grouping overlays — rendered as positioned elements */
+.grouping-row{display:flex;justify-content:center;align-items:flex-start;min-width:400px;margin-bottom:4px;position:relative;height:28px}
+.group-bracket{position:absolute;display:flex;flex-direction:column;align-items:center}
+.bracket-bar{height:3px;border-radius:2px;width:100%}
+.bracket-label{font-size:11.5px;font-weight:700;margin-top:3px;white-space:nowrap;text-align:center}
+
+/* Name result cards */
+.name-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:500px){.name-cards{grid-template-columns:1fr}}
+.name-card{border-radius:10px;padding:14px 16px;border:1.5px solid;transition:all .2s}
+.name-card.india{background:rgba(44,95,158,.07);border-color:#9ab4dc}
+.name-card.intl{background:rgba(26,122,74,.07);border-color:#90c8a0}
+.nc-system{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px;opacity:.7}
+.nc-system.india{color:var(--blue)}
+.nc-system.intl{color:var(--green)}
+.nc-name{font-size:22px;font-weight:700;margin-bottom:3px}
+.nc-name.india{color:var(--blue)}
+.nc-name.intl{color:var(--green)}
+.nc-written{font-family:var(--mono);font-size:13px;color:var(--text2);margin-bottom:4px}
+.nc-sci{font-family:var(--mono);font-size:12.5px;color:var(--text3)}
+
+/* Key difference callout */
+.diff-callout{background:#fff8f0;border:1.5px solid #f0d8c0;border-radius:10px;padding:13px 18px;font-size:13.5px;color:#6b4400;line-height:1.65;margin-top:14px}
+.diff-callout strong{color:#a05000}
+.diff-callout .eq{font-family:var(--mono);font-size:13px;display:block;margin:3px 0}
+
+/* Quick reference strip */
+.ref-strip{display:flex;overflow-x:auto;gap:0;margin-top:14px;border-radius:10px;overflow:hidden;border:1.5px solid var(--border)}
+.ref-cell{flex:1;min-width:90px;padding:8px 10px;border-right:1px solid var(--border);text-align:center;background:var(--surface)}
+.ref-cell:last-child{border-right:none}
+.ref-cell:nth-child(even){background:var(--surface2)}
+.rc-exp{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--text3);margin-bottom:2px}
+.rc-ind{font-size:11.5px;font-weight:600;color:var(--blue);margin-bottom:1px}
+.rc-int{font-size:11px;color:var(--green)}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lbl">Chapter 2 · Power Play</div>
+  <div class="title">Number Names — Two Systems</div>
+  <div class="subtitle">India groups digits differently from the international system. Type any number and watch the brackets show you how each system reads it — and why "1 crore" and "10 million" are the same number.</div>
+
+  <div class="card">
+    <div class="input-area">
+      <div class="inp-wrap">
+        <label>Type a number</label>
+        <input class="num-input" id="numIn" value="10000000" maxlength="15" placeholder="e.g. 10000000">
+      </div>
+      <button class="btn go" onclick="go()">Read it</button>
+    </div>
+    <div class="preset-row">
+      <span class="preset-lbl">Famous numbers:</span>
+      <button class="psc" onclick="set('100000')">1,00,000</button>
+      <button class="psc active" onclick="set('10000000')">1,00,00,000</button>
+      <button class="psc" onclick="set('1000000000')">1,00,00,00,000</button>
+      <button class="psc" onclick="set('82000000000')">8.2 arab</button>
+      <button class="psc" onclick="set('20000000000000000')">ants</button>
+      <button class="psc" onclick="set('1000000000000')">trees</button>
+    </div>
+
+    <!-- Digit stage -->
+    <div class="digit-stage">
+      <!-- Indian grouping row -->
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin-bottom:4px;text-align:center">Indian system (groups of 2 after first 3)</div>
+      <div id="indiaGroupRow" class="grouping-row"></div>
+
+      <!-- Digits row -->
+      <div class="digits-wrap" id="digitsWrap"></div>
+
+      <!-- International grouping row -->
+      <div id="intlGroupRow" class="grouping-row"></div>
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--green);margin-top:4px;text-align:center">International system (groups of 3)</div>
+    </div>
+
+    <!-- Name result cards -->
+    <div class="name-cards" id="nameCards"></div>
+
+    <!-- Difference explanation -->
+    <div class="diff-callout" id="diffCallout"></div>
+
+    <!-- Quick reference -->
+    <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin:16px 0 8px">Quick reference</div>
+    <div class="ref-strip">
+      <div class="ref-cell"><div class="rc-exp">10⁵</div><div class="rc-ind">1 lakh</div><div class="rc-int">100 thousand</div></div>
+      <div class="ref-cell"><div class="rc-exp">10⁶</div><div class="rc-ind">10 lakh</div><div class="rc-int">1 million</div></div>
+      <div class="ref-cell"><div class="rc-exp">10⁷</div><div class="rc-ind">1 crore</div><div class="rc-int">10 million</div></div>
+      <div class="ref-cell"><div class="rc-exp">10⁸</div><div class="rc-ind">10 crore</div><div class="rc-int">100 million</div></div>
+      <div class="ref-cell"><div class="rc-exp">10⁹</div><div class="rc-ind">1 arab</div><div class="rc-int">1 billion</div></div>
+      <div class="ref-cell"><div class="rc-exp">10¹⁰</div><div class="rc-ind">10 arab</div><div class="rc-int">10 billion</div></div>
+      <div class="ref-cell"><div class="rc-exp">10¹¹</div><div class="rc-ind">1 kharab</div><div class="rc-int">100 billion</div></div>
+      <div class="ref-cell"><div class="rc-exp">10¹²</div><div class="rc-ind">10 kharab</div><div class="rc-int">1 trillion</div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Naming tables ─────────────────────────────────────────────────────────
+const IND_NAMES = [
+  {exp:0,  name:'',         unit:''},
+  {exp:1,  name:'',         unit:''},
+  {exp:2,  name:'',         unit:''},
+  {exp:3,  name:'thousand', unit:'hazar'},
+  {exp:5,  name:'lakh',     unit:'lakh'},
+  {exp:7,  name:'crore',    unit:'crore'},
+  {exp:9,  name:'arab',     unit:'arab'},
+  {exp:11, name:'kharab',   unit:'kharab'},
+  {exp:13, name:'neel',     unit:'neel'},
+  {exp:15, name:'padma',    unit:'padma'},
+  {exp:17, name:'shankh',   unit:'shankh'},
+];
+
+const INTL_NAMES = [
+  {exp:0,  name:'',           unit:''},
+  {exp:3,  name:'thousand',   unit:'thousand'},
+  {exp:6,  name:'million',    unit:'million'},
+  {exp:9,  name:'billion',    unit:'billion'},
+  {exp:12, name:'trillion',   unit:'trillion'},
+  {exp:15, name:'quadrillion',unit:'quadrillion'},
+  {exp:18, name:'quintillion',unit:'quintillion'},
+];
+
+// Indian digit group names at each position from right (0-indexed)
+// 0,1,2 = hundreds/tens/ones → no group label
+// 3,4 = thousands
+// 5,6 = lakh
+// 7,8 = crore  etc.
+function indGroupName(pos) {
+  // pos = index from right, 0-based
+  if(pos<3) return null;
+  if(pos<5) return 'thousand';
+  if(pos<7) return 'lakh';
+  if(pos<9) return 'crore';
+  if(pos<11) return 'arab';
+  if(pos<13) return 'kharab';
+  if(pos<15) return 'neel';
+  if(pos<17) return 'padma';
+  return 'shankh';
+}
+function intlGroupName(pos) {
+  if(pos<3) return null;
+  if(pos<6) return 'thousand';
+  if(pos<9) return 'million';
+  if(pos<12) return 'billion';
+  if(pos<15) return 'trillion';
+  if(pos<18) return 'quadrillion';
+  return 'quintillion';
+}
+
+// Indian group boundaries: first group 3 digits, then groups of 2
+function indCommaPositions(len) {
+  const commas = new Set();
+  if(len<=3) return commas;
+  commas.add(len-3);
+  let pos = len-3;
+  while(pos>0) { pos-=2; if(pos>0) commas.add(pos); }
+  return commas;
+}
+// International group boundaries: groups of 3
+function intlCommaPositions(len) {
+  const commas = new Set();
+  for(let p=len-3; p>0; p-=3) commas.add(p);
+  return commas;
+}
+
+function sup(n){const m={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};return String(n).split('').map(c=>m[c]||c).join('');}
+
+function nameInIndian(n) {
+  if(n===0) return {name:'zero', written:'0', sci:'0'};
+  const exp = Math.floor(Math.log10(n));
+  const coeff = Math.round(n/Math.pow(10,exp)*100)/100;
+  const sci = `${coeff} × 10${sup(exp)}`;
+  // Find largest named unit
+  const units = [...IND_NAMES].reverse();
+  for(const u of units) {
+    if(n >= Math.pow(10,u.exp) && u.unit) {
+      const val = Math.round(n/Math.pow(10,u.exp)*100)/100;
+      const written = formatIndian(n);
+      return {name:`${val} ${u.unit}`, written, sci};
+    }
+  }
+  return {name:n.toLocaleString('en-IN'), written:formatIndian(n), sci};
+}
+
+function nameInIntl(n) {
+  if(n===0) return {name:'zero', written:'0', sci:'0'};
+  const exp = Math.floor(Math.log10(n));
+  const coeff = Math.round(n/Math.pow(10,exp)*100)/100;
+  const sci = `${coeff} × 10${sup(exp)}`;
+  const units = [...INTL_NAMES].reverse();
+  for(const u of units) {
+    if(n >= Math.pow(10,u.exp) && u.unit) {
+      const val = Math.round(n/Math.pow(10,u.exp)*100)/100;
+      const written = n.toLocaleString('en-US');
+      return {name:`${val} ${u.unit}`, written, sci};
+    }
+  }
+  return {name:n.toLocaleString(), written:n.toLocaleString(), sci};
+}
+
+function formatIndian(n) {
+  const s = String(Math.round(n));
+  const commas = indCommaPositions(s.length);
+  return s.split('').map((d,i)=>(commas.has(i)?',':'')+d).join('');
+}
+
+// ── Main render ───────────────────────────────────────────────────────────
+let lastNum = 10000000;
+
+function render(n) {
+  if(isNaN(n)||n<0) return;
+  lastNum = n;
+
+  const s = String(Math.round(n));
+  const len = s.length;
+  const CELL_W = Math.min(42, Math.max(28, Math.floor(680/len)));
+  const FONT_SIZE = Math.min(28, Math.max(14, CELL_W-10));
+
+  // ── Digit cells ───────────────────────────────────────────────────────
+  const wrap = document.getElementById('digitsWrap');
+  wrap.innerHTML = '';
+  const indCommas = indCommaPositions(len);
+  const intlCommas = intlCommaPositions(len);
+
+  // We show Indian commas by default in the digit row
+  s.split('').forEach((d, i) => {
+    const posFromRight = len - 1 - i;
+    const power = posFromRight;
+
+    // comma before this digit?
+    if(i > 0 && indCommas.has(i)) {
+      const comma = document.createElement('div');
+      comma.className = 'digit-comma';
+      comma.style.cssText = `font-size:${FONT_SIZE}px;color:var(--blue);height:${FONT_SIZE+16}px`;
+      comma.textContent = ',';
+      wrap.appendChild(comma);
+    }
+
+    const cell = document.createElement('div');
+    cell.className = 'digit-cell';
+    cell.style.minWidth = CELL_W+'px';
+
+    const dNum = document.createElement('div');
+    dNum.className = 'd-num';
+    dNum.style.fontSize = FONT_SIZE+'px';
+    dNum.style.color = d==='0'?'var(--text3)':'var(--text)';
+    dNum.textContent = d;
+
+    const dPow = document.createElement('div');
+    dPow.className = 'd-power';
+    dPow.textContent = `10${sup(power)}`;
+
+    const dVal = document.createElement('div');
+    dVal.className = 'd-value';
+    if(d!=='0') {
+      const val = parseInt(d)*Math.pow(10,power);
+      dVal.textContent = val>=1e6?(val/1e6).toFixed(1)+'M':val>=1e3?(val/1e3).toFixed(0)+'k':val.toString();
+    }
+
+    cell.appendChild(dNum);
+    cell.appendChild(dPow);
+    cell.appendChild(dVal);
+    wrap.appendChild(cell);
+  });
+
+  // ── Grouping brackets ─────────────────────────────────────────────────
+  // We need to measure where each digit cell starts/ends
+  // Use a simpler approach: compute pixel offsets based on cell widths + commas
+  const COMMA_W = Math.min(12, CELL_W*0.3);
+  // Build an array of {start_px, end_px, label} for each system
+
+  function buildGroupBrackets(commaSet, nameFn) {
+    // commaSet: Set of positions (index from left) where commas go
+    // Returns: [{startIdx, endIdx, label}] — indices from right (power)
+    // Group: consecutive digits between commas
+    const groups = [];
+    let groupStart = 0;
+    for(let i=1; i<=len; i++) {
+      if(i===len || commaSet.has(i)) {
+        const posFromRightStart = len-1-groupStart;
+        const posFromRightEnd = len-i;
+        const label = nameFn(posFromRightStart);
+        if(label) groups.push({leftIdx:groupStart, rightIdx:i-1, label});
+        groupStart = i;
+      }
+    }
+    return groups;
+  }
+
+  const indGroups = buildGroupBrackets(indCommas, p=>indGroupName(p));
+  const intlGroups = buildGroupBrackets(intlCommas, p=>intlGroupName(p));
+
+  // Render brackets as canvas-drawn SVG overlays relative to .digit-stage
+  // Simpler: render as flex row with spacers
+  function renderBracketRow(groups, containerId, color) {
+    const row = document.getElementById(containerId);
+    row.innerHTML = '';
+
+    // We need to position absolutely; wait for layout then measure
+    // Instead use a flex approach that mirrors the digit widths
+    const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.style.cssText = `position:absolute;top:0;left:0;width:100%;height:28px;overflow:visible;pointer-events:none`;
+
+    // We'll lay this out after the digit cells are in DOM
+    setTimeout(() => {
+      const wrapEl = document.getElementById('digitsWrap');
+      const cells = wrapEl.querySelectorAll('.digit-cell');
+      if(!cells.length) return;
+
+      const wrapRect = wrapEl.getBoundingClientRect();
+      const rowRect = row.getBoundingClientRect();
+      const offsetX = wrapRect.left - rowRect.left;
+
+      svg.setAttribute('width', row.clientWidth);
+      row.style.position = 'relative';
+      row.innerHTML = '';
+      row.appendChild(svg);
+
+      groups.forEach(g => {
+        const leftCell = cells[g.leftIdx];
+        const rightCell = cells[g.rightIdx];
+        if(!leftCell||!rightCell) return;
+        const lRect = leftCell.getBoundingClientRect();
+        const rRect = rightCell.getBoundingClientRect();
+        const x1 = lRect.left - rowRect.left + 2;
+        const x2 = rRect.right - rowRect.left - 2;
+        const w = x2-x1;
+        if(w<=0) return;
+        const isIndia = containerId==='indiaGroupRow';
+        const y = isIndia ? 20 : 4;
+        const dir = isIndia ? 1 : -1;
+
+        // Draw bracket
+        const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+        const armH = 6*dir;
+        path.setAttribute('d',`M${x1},${y} L${x1},${y-armH} L${x2},${y-armH} L${x2},${y}`);
+        path.setAttribute('stroke',color);
+        path.setAttribute('stroke-width','2');
+        path.setAttribute('fill','none');
+        svg.appendChild(path);
+
+        // Label
+        const txt = document.createElementNS('http://www.w3.org/2000/svg','text');
+        txt.setAttribute('x', x1+w/2);
+        txt.setAttribute('y', isIndia ? 12 : 26);
+        txt.setAttribute('text-anchor','middle');
+        txt.setAttribute('font-size','11');
+        txt.setAttribute('font-weight','700');
+        txt.setAttribute('font-family','DM Sans,sans-serif');
+        txt.setAttribute('fill',color);
+        txt.textContent = g.label;
+        svg.appendChild(txt);
+      });
+    }, 20);
+  }
+
+  renderBracketRow(indGroups, 'indiaGroupRow', '#2c5f9e');
+  renderBracketRow(intlGroups, 'intlGroupRow', '#1a7a4a');
+
+  // ── Name cards ────────────────────────────────────────────────────────
+  const ind = nameInIndian(n);
+  const intl = nameInIntl(n);
+
+  document.getElementById('nameCards').innerHTML = `
+    <div class="name-card india">
+      <div class="nc-system india">Indian system</div>
+      <div class="nc-name india">${ind.name}</div>
+      <div class="nc-written">${ind.written}</div>
+      <div class="nc-sci">= ${ind.sci}</div>
+    </div>
+    <div class="name-card intl">
+      <div class="nc-system intl">International system</div>
+      <div class="nc-name intl">${intl.name}</div>
+      <div class="nc-written">${intl.written}</div>
+      <div class="nc-sci">= ${intl.sci}</div>
+    </div>`;
+
+  // ── Difference callout ────────────────────────────────────────────────
+  const exp = Math.floor(Math.log10(n));
+  let diff = '';
+  if(exp===5) diff = `<strong>Why different names?</strong> India puts a comma after 3 digits, then every 2 digits. The world puts commas every 3 digits. Same number — different brackets — different names.`;
+  else if(exp===6) diff = `<strong>10⁶ = "10 lakh" in India but "1 million" internationally.</strong> India: groups as 10,00,000. World: groups as 1,000,000. There is no single word for "million" in the Indian system — it falls between lakh (10⁵) and crore (10⁷).`;
+  else if(exp===7) diff = `<strong>10⁷ = "1 crore" in India but "10 million" internationally.</strong> The comma patterns above show exactly why. Every time the Indian system says "1 unit of the next name," the international system is in the middle of its own group.`;
+  else if(exp>=9) diff = `<strong>At this scale the names diverge significantly.</strong> 10⁹ = "1 arab" (India) = "1 billion" (international). But 10¹¹ = "1 kharab" (India) = "100 billion" (international) — there's no matching name at all.`;
+  else diff = `<strong>Brackets make the difference.</strong> Indian system: first group 3, then groups of 2. International: always groups of 3. Same digits — just bracketed differently — give completely different names.`;
+
+  document.getElementById('diffCallout').innerHTML = diff +
+    `<span class="eq">${ind.written} (Indian)</span><span class="eq">${intl.written} (International)</span>`;
+}
+
+function go() {
+  const raw = document.getElementById('numIn').value.replace(/[,\s]/g,'');
+  const n = parseFloat(raw);
+  if(!isNaN(n) && n>=0) render(n);
+}
+
+function set(v) {
+  document.getElementById('numIn').value = v;
+  document.querySelectorAll('.psc').forEach(b=>b.classList.toggle('active', b.getAttribute('onclick').includes(`'${v}'`)));
+  render(parseFloat(v));
+}
+window.set = set;
+
+document.getElementById('numIn').addEventListener('keydown', e=>{if(e.key==='Enter') go();});
+document.getElementById('numIn').addEventListener('input', ()=>{
+  const v = parseFloat(document.getElementById('numIn').value.replace(/[,\s]/g,''));
+  if(!isNaN(v)&&v>0) render(v);
+});
+
+render(10000000);
+</script>
+</body>
+</html>
