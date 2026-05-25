@@ -5,218 +5,399 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Number Names — Ganita Prakash Grade 8</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Mono:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --paper:#faf8f4; --paper2:#f3f0ea; --paper3:#e8e3d8;
-  --ink:#1c1a16;   --ink2:#4a4640;   --ink3:#8a8580;
-  --rule:#d4cfc5;
-  --teal:#1d6a72;  --teal2:#2a8a94;  --teal-bg:#e8f4f5;
-  --rust:#b84a2a;  --rust-bg:#fdf0ec;
-  --gold:#c08030;  --gold-bg:#fdf5e8;
-  --sage:#3a6a48;  --sage-bg:#eaf2ec;
-  --blue:#2a5a8a;  --blue-bg:#e8f0f8;
-  --font:'DM Sans',sans-serif;
-  --serif:'Lora',Georgia,serif;
-  --mono:'DM Mono',ui-monospace,monospace;
-  --shadow:0 2px 12px rgba(28,26,22,.08);
+  --forest:#0a1a0e;
+  --forest2:#0f2014;
+  --forest3:#162a1a;
+  --forest4:#1e3524;
+  --grove:#2a4830;
+  --grove2:#3a6040;
+  --fern:#4a7858;
+  --leaf:#5a9860;
+  --leaf2:#78c080;
+  --ivory:#f4f0e4;
+  --ivory2:#ece4d0;
+  --ivory3:#ddd4be;
+  --parch:#c8bca0;
+  --gold:#c89830;
+  --gold2:#e8c060;
+  --gold-glow:rgba(200,152,48,.2);
+  --india:#2050a0;
+  --india2:#4080d0;
+  --india-glow:rgba(32,80,160,.2);
+  --intl:#804010;
+  --intl2:#d06020;
+  --intl-glow:rgba(128,64,16,.2);
+  --red:#c03020;
+  --serif:'Instrument Serif',Georgia,serif;
+  --mono:'Space Mono',ui-monospace,monospace;
 }
-body{font-family:var(--font);background:var(--paper);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;padding:28px 20px 60px;line-height:1.6;background-image:radial-gradient(circle at 20% 30%,rgba(192,128,48,.04) 0,transparent 50%),radial-gradient(circle at 80% 70%,rgba(29,106,114,.04) 0,transparent 50%)}
-.app{max-width:860px;margin:0 auto}
+html,body{width:100%;height:100%;overflow:hidden}
+body{
+  font-family:var(--serif);
+  background:var(--forest);
+  color:var(--ivory);
+  -webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;
+  position:fixed;inset:0;
+}
 
-.header{margin-bottom:24px;padding-bottom:18px;border-bottom:1.5px solid var(--rule)}
-.chapter-badge{display:inline-flex;align-items:center;gap:8px;background:var(--paper2);border:1.5px solid var(--rule);border-radius:20px;padding:4px 14px 4px 10px;font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--ink3);margin-bottom:12px}
-.badge-num{width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;font-weight:700;font-family:var(--mono);display:flex;align-items:center;justify-content:center}
-h1{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--ink);letter-spacing:-.3px;line-height:1.2;margin-bottom:5px}
-.header-sub{font-size:14px;color:var(--ink2);max-width:560px;line-height:1.55}
+/* parchment-on-forest overlay */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    radial-gradient(ellipse at 20% 40%,rgba(200,152,48,.04) 0%,transparent 55%),
+    radial-gradient(ellipse at 80% 60%,rgba(42,120,72,.04) 0%,transparent 55%),
+    repeating-linear-gradient(
+      90deg,
+      transparent,transparent 80px,
+      rgba(255,255,255,.015) 80px,rgba(255,255,255,.015) 81px
+    );
+}
 
-.card{background:var(--paper);border:1.5px solid var(--rule);border-radius:14px;padding:22px;margin-bottom:18px;box-shadow:var(--shadow)}
+/* ── HEADER ── */
+.top{
+  position:relative;z-index:10;
+  border-bottom:1px solid var(--grove);
+  background:var(--forest2);
+  flex-shrink:0;
+  display:flex;align-items:stretch;
+}
+.top-left{
+  padding:10px 18px;border-right:1px solid var(--grove);
+  display:flex;flex-direction:column;justify-content:center;
+  min-width:180px;
+}
+.top-ch{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--grove2);font-family:var(--mono);}
+.top-title{font-size:18px;color:var(--ivory);line-height:1.1}
+.top-center{flex:1;padding:10px 20px;display:flex;align-items:center}
+.top-concept{
+  font-style:italic;font-size:13px;color:var(--parch);line-height:1.6;
+  border-left:2px solid var(--grove2);padding-left:12px;
+}
+.top-concept strong{font-style:normal;color:var(--gold2);font-family:var(--mono);font-size:10px}
+.top-right{
+  border-left:1px solid var(--grove);padding:10px 16px;
+  display:flex;align-items:center;gap:8px;
+}
 
-.concept{background:var(--gold-bg);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:11px 16px;margin-bottom:20px;font-family:var(--serif);font-style:italic;font-size:14px;color:#4a3010;line-height:1.65}
-.concept strong{font-style:normal;font-weight:700;color:#3a2008}
+/* number buttons */
+.num-btn{
+  padding:5px 12px;
+  background:var(--forest3);border:1px solid var(--grove);
+  border-radius:3px;
+  font-family:var(--mono);font-size:12px;font-weight:700;
+  color:var(--parch);cursor:pointer;transition:all .12s;
+}
+.num-btn:hover{border-color:var(--fern);color:var(--ivory2)}
+.num-btn.active{background:var(--grove);border-color:var(--leaf);color:var(--ivory)}
+.custom-inp{
+  width:130px;padding:5px 10px;
+  border:1px solid var(--grove);border-radius:3px;
+  font-family:var(--mono);font-size:12px;font-weight:700;
+  color:var(--ivory);background:var(--forest3);
+  outline:none;transition:border-color .14s;
+}
+.custom-inp:focus{border-color:var(--fern)}
+.custom-inp::placeholder{color:var(--grove2);font-weight:400}
 
-/* ── NUMBER PICKER ── */
-.pick-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
-.pick-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--ink3);white-space:nowrap}
-.num-btn{padding:6px 14px;border:1.5px solid var(--rule);border-radius:20px;font-family:var(--mono);font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer;background:var(--paper);transition:all .12s}
-.num-btn:hover{border-color:var(--teal);color:var(--teal)}
-.num-btn.active{background:var(--teal);border-color:var(--teal);color:#fff}
-.custom-wrap{display:flex;gap:6px;align-items:center}
-.custom-inp{width:160px;padding:6px 12px;border:1.5px solid var(--rule);border-radius:20px;font-family:var(--mono);font-size:13px;font-weight:700;color:var(--ink);background:var(--paper);outline:none;transition:border-color .15s}
-.custom-inp:focus{border-color:var(--teal)}
+/* ── MAIN ── */
+.main{
+  flex:1;display:flex;flex-direction:column;overflow:hidden;
+  position:relative;z-index:5;
+}
 
-/* ── THE TWO COMMA GAMES ── */
-.games-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
-@media(max-width:640px){.games-grid{grid-template-columns:1fr}}
+/* number picker row */
+.pick-row{
+  padding:10px 18px;
+  border-bottom:1px solid var(--grove);
+  background:var(--forest2);
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  flex-shrink:0;
+}
+.pick-lbl{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--grove2);font-family:var(--mono);white-space:nowrap;margin-right:4px}
 
-.game-card{border-radius:12px;border:2px solid;padding:18px;transition:all .3s}
-.game-card.india{border-color:#9ab4dc;background:var(--blue-bg)}
-.game-card.intl{border-color:#8abcaa;background:var(--sage-bg)}
-.game-card.solved{border-width:2.5px}
-.game-card.india.solved{border-color:var(--blue);box-shadow:0 0 0 3px rgba(42,90,138,.12)}
-.game-card.intl.solved{border-color:var(--sage);box-shadow:0 0 0 3px rgba(58,106,72,.12)}
+/* ── TWO COLUMNS ── */
+.columns{
+  flex:1;display:grid;
+  grid-template-columns:1fr 1fr;
+  overflow:hidden;
+  gap:0;
+}
+.col{
+  display:flex;flex-direction:column;
+  overflow:hidden;
+}
+.col.india{border-right:1px solid var(--grove)}
+.col-header{
+  padding:12px 18px;
+  border-bottom:1px solid var(--grove);
+  background:var(--forest2);
+  flex-shrink:0;
+}
+.col-flag{font-size:15px;margin-right:6px}
+.col-system{font-size:11px;font-weight:700;letter-spacing:.06em;font-family:var(--mono)}
+.col.india .col-system{color:var(--india2)}
+.col.intl .col-system{color:var(--intl2)}
+.col-rule{font-size:11px;color:var(--parch);font-style:italic;margin-top:3px;line-height:1.4}
+.col-rule strong{font-style:normal;font-family:var(--mono);font-size:10px}
 
-.gc-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px}
-.game-card.india .gc-title{color:var(--blue)}
-.game-card.intl  .gc-title{color:var(--sage)}
-
-.gc-rule{font-size:12px;color:var(--ink2);margin-bottom:14px;line-height:1.4}
-
-/* The digit strip — clickable gaps for commas */
+/* THE DIGIT STRIP */
+.strip-wrap{
+  padding:16px 18px 10px;
+  flex-shrink:0;
+  position:relative;
+}
 .digit-strip{
   display:flex;align-items:center;justify-content:center;
-  flex-wrap:nowrap;gap:0;margin-bottom:12px;
-  background:#fff;border-radius:9px;padding:10px 8px;
-  border:1.5px solid var(--rule);overflow-x:auto
+  flex-wrap:nowrap;gap:0;
+  padding:12px 8px;
+  background:var(--forest3);border:1px solid var(--grove);
+  border-radius:4px;
+  overflow-x:auto;min-height:64px;
 }
-.ds-digit{
-  font-family:var(--mono);font-size:22px;font-weight:800;
-  color:var(--ink);width:28px;text-align:center;flex-shrink:0;
-  line-height:1;cursor:default;transition:color .15s
-}
-.ds-digit.zero{color:var(--ink3)}
+.digit-strip::-webkit-scrollbar{height:3px}
+.digit-strip::-webkit-scrollbar-thumb{background:var(--grove)}
 
-/* Comma slot — clicking adds/removes comma */
-.ds-slot{
-  width:18px;height:36px;display:flex;align-items:flex-end;
-  justify-content:center;cursor:pointer;flex-shrink:0;
-  position:relative;transition:all .15s
+.ds-digit{
+  font-family:var(--mono);font-size:26px;font-weight:700;
+  color:var(--ivory2);
+  width:32px;text-align:center;flex-shrink:0;line-height:1;
+  transition:color .18s;
 }
+.ds-digit.leading{color:var(--ivory3)}
+
+/* comma slot */
+.ds-slot{
+  width:20px;height:46px;display:flex;align-items:center;
+  justify-content:center;cursor:pointer;flex-shrink:0;
+  position:relative;transition:all .14s;
+  border-radius:3px;
+}
+.ds-slot:hover{background:rgba(255,255,255,.05)}
 .ds-slot:hover .slot-hint{opacity:1}
 .slot-hint{
-  position:absolute;bottom:0;width:100%;text-align:center;
-  font-size:9px;font-weight:700;color:var(--ink3);opacity:0;
-  transition:opacity .15s;line-height:1
+  position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);
+  font-size:8px;color:var(--grove2);opacity:0;transition:opacity .14s;
+  white-space:nowrap;font-family:var(--mono);
 }
 .ds-comma{
-  font-family:var(--mono);font-size:22px;font-weight:800;
-  line-height:1;margin-bottom:1px;transition:all .2s
+  font-family:var(--mono);font-size:26px;font-weight:700;line-height:1;
+  transition:all .2s;opacity:0;
 }
-.game-card.india .ds-comma{color:var(--blue)}
-.game-card.intl  .ds-comma{color:var(--sage)}
-.ds-slot.empty .ds-comma{opacity:0}
+.col.india .ds-comma{color:var(--india2)}
+.col.intl .ds-comma{color:var(--intl2)}
 .ds-slot.filled .ds-comma{opacity:1}
-.ds-slot.wrong .ds-comma{color:var(--rust)!important}
+.ds-slot.wrong .ds-comma{color:var(--red)!important;opacity:1}
 
-/* Feedback strip */
-.feedback-strip{
-  display:flex;align-items:center;gap:8px;padding:8px 10px;
-  border-radius:8px;font-size:12.5px;font-weight:600;
-  border:1.5px solid;margin-bottom:8px;min-height:40px;
-  transition:all .3s
+/* group highlighting */
+.digit-strip.show-groups .ds-digit{transition:color .2s}
+
+/* STATUS */
+.col-status{
+  padding:10px 18px;
+  margin:0 18px 10px;
+  border:1px solid var(--grove);
+  border-radius:3px;
+  display:flex;align-items:center;gap:8px;
+  font-size:12px;font-family:var(--mono);
+  color:var(--parch);background:var(--forest3);
+  transition:all .3s;flex-shrink:0;min-height:46px;
+  line-height:1.5;
 }
-.fs-idle{background:var(--paper2);border-color:var(--rule);color:var(--ink3)}
-.fs-partial{background:#fdf5e8;border-color:#e0c080;color:#5a3800}
-.fs-wrong{background:var(--rust-bg);border-color:#e0a898;color:var(--rust)}
-.fs-correct{background:var(--sage-bg);border-color:#8abcaa;color:var(--sage)}
+.cs-icon{font-size:18px;flex-shrink:0}
+.cs-text{flex:1}
+.col-status.partial{background:rgba(200,152,48,.08);border-color:var(--gold);color:var(--gold2)}
+.col-status.wrong{background:rgba(192,48,32,.08);border-color:var(--red);color:#f07070}
+.col-status.correct{
+  border-color:var(--leaf2);
+  background:rgba(90,152,96,.12);
+  color:var(--leaf2);
+}
+.col.india .col-status.correct{border-color:var(--india2);background:rgba(64,128,208,.1);color:var(--india2)}
+.col.intl  .col-status.correct{border-color:var(--intl2);background:rgba(208,96,32,.1);color:var(--intl2)}
 
-.fs-icon{font-size:18px;flex-shrink:0}
-.fs-text{flex:1;line-height:1.4}
-.fs-name{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--ink);display:none}
+/* NAME REVEAL */
+.name-reveal{
+  padding:0 18px 14px;flex-shrink:0;
+  display:none;
+}
+.name-reveal.show{display:block}
+.nr-label{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--grove2);font-family:var(--mono);margin-bottom:4px}
+.nr-name{
+  font-size:28px;line-height:1.1;
+  transition:all .3s;
+}
+.col.india .nr-name{color:var(--india2)}
+.col.intl  .nr-name{color:var(--intl2)}
 
-/* Reset btn */
+/* reset button */
 .reset-btn{
-  padding:4px 12px;border:1.5px solid var(--rule);border-radius:20px;
-  background:var(--paper);font-family:var(--font);font-size:11px;
-  font-weight:600;color:var(--ink3);cursor:pointer;transition:all .12s
+  margin:0 18px 14px;flex-shrink:0;
+  padding:5px 12px;align-self:flex-start;
+  border:1px solid var(--grove);border-radius:3px;
+  background:transparent;font-family:var(--mono);font-size:10px;font-weight:700;
+  color:var(--grove2);cursor:pointer;letter-spacing:.06em;transition:all .12s;
 }
-.reset-btn:hover{border-color:var(--ink3);color:var(--ink)}
+.reset-btn:hover{border-color:var(--fern);color:var(--parch)}
 
-/* ── COMPARISON REVEAL ── */
-.compare-card{
-  background:#fff;border:1.5px solid var(--rule);border-radius:12px;
-  padding:16px 18px;display:none
+/* Comparison reveal panel — slides up from bottom */
+.compare-panel{
+  display:none;
+  border-top:1px solid var(--grove);
+  background:var(--forest2);
+  padding:14px 20px;
+  flex-shrink:0;
 }
-.compare-card.show{display:block}
-.cc-title{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--ink);margin-bottom:12px}
-.cc-row{display:flex;align-items:flex-start;gap:14px;padding:10px 0;border-bottom:1px solid var(--rule)}
-.cc-row:last-child{border-bottom:none}
-.cc-system{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--ink3);margin-bottom:3px}
-.cc-number{font-family:var(--mono);font-size:18px;font-weight:800;margin-bottom:2px}
-.cc-number.ind{color:var(--blue)}
-.cc-number.inl{color:var(--sage)}
-.cc-name{font-family:var(--serif);font-size:14px;color:var(--ink2)}
-.cc-vs{font-size:13px;color:var(--gold);font-weight:700;margin:0 4px}
+.compare-panel.show{display:block}
+.cp-title{
+  font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--gold);font-family:var(--mono);margin-bottom:10px;
+  font-weight:700;
+}
+.cp-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.cp-item{flex:1;min-width:160px}
+.cpi-sys{font-size:9px;letter-spacing:.18em;text-transform:uppercase;font-family:var(--mono);margin-bottom:3px}
+.col.india .cpi-sys,.cp-item.india .cpi-sys{color:var(--india2)}
+.cp-item.intl .cpi-sys{color:var(--intl2)}
+.cpi-num{font-family:var(--mono);font-size:18px;font-weight:700;margin-bottom:2px}
+.cp-item.india .cpi-num{color:var(--india2)}
+.cp-item.intl  .cpi-num{color:var(--intl2)}
+.cpi-name{font-size:15px;color:var(--ivory2)}
+.cp-equiv{font-family:var(--mono);font-size:18px;color:var(--gold);font-weight:700;align-self:center}
+.cp-explain{
+  margin-top:8px;font-size:11px;color:var(--parch);
+  font-family:var(--mono);line-height:1.6;
+  border-top:1px solid var(--grove);padding-top:8px;
+}
+.cp-explain strong{color:var(--gold2)}
 
-/* ── REFERENCE TABLE ── */
-.ref-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:16px}
-.ref-table th{padding:7px 10px;border-bottom:2px solid var(--rule);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--ink3);background:var(--paper2);text-align:left}
-.ref-table td{padding:7px 10px;border-bottom:1px solid var(--rule);font-family:var(--mono)}
-.ref-table tr.active-row td{background:var(--gold-bg)}
+/* ref table (collapsible) */
+.ref-section{
+  border-top:1px solid var(--grove);
+  flex-shrink:0;
+}
+.ref-toggle{
+  width:100%;padding:10px 18px;
+  background:transparent;border:none;
+  display:flex;align-items:center;gap:8px;
+  cursor:pointer;
+  font-family:var(--mono);font-size:11px;font-weight:700;
+  color:var(--grove2);text-align:left;
+  transition:color .12s;
+}
+.ref-toggle:hover{color:var(--parch)}
+.ref-toggle-icon{transition:transform .2s}
+.ref-toggle.open .ref-toggle-icon{transform:rotate(90deg)}
+.ref-body{display:none}
+.ref-body.show{display:block}
+.ref-table{width:100%;border-collapse:collapse;font-size:11px}
+.ref-table th{
+  padding:6px 14px;
+  font-size:8px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--grove2);font-family:var(--mono);
+  background:var(--forest2);border-bottom:1px solid var(--grove);
+  text-align:left;
+}
+.ref-table td{
+  padding:5px 14px;
+  border-bottom:1px solid rgba(42,72,48,.5);
+  font-family:var(--mono);color:var(--parch);
+}
+.ref-table tr.hi td{background:rgba(200,152,48,.07)}
 .ref-table tr:last-child td{border-bottom:none}
-.ind-col{color:var(--blue);font-weight:700}
-.inl-col{color:var(--sage);font-weight:700}
-.exp-col{color:var(--ink3)}
-
-/* ── INSIGHT ── */
-.insight{background:var(--gold-bg);border:1px solid #e0c080;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:12px 15px;font-size:13px;color:#6b4400;line-height:1.65;margin-top:16px}
-.insight strong{color:#4a2e00}
+.ind-c{color:var(--india2);font-weight:700}
+.intl-c{color:var(--intl2);font-weight:700}
+.exp-c{color:var(--grove2)}
 </style>
 </head>
 <body>
-<div class="app">
-  <div class="header">
-    <div class="chapter-badge"><div class="badge-num">2</div>Chapter 2 · Power Play</div>
-    <h1>Number Names — Two Systems</h1>
-    <p class="header-sub">Why does India say "1 crore" where the world says "10 million"? It's all about where you put the commas.</p>
+
+<!-- HEADER -->
+<div class="top">
+  <div class="top-left">
+    <div class="top-ch">Ch·02 · Power Play</div>
+    <div class="top-title">Number Names<br><em>Two Systems</em></div>
+  </div>
+  <div class="top-center">
+    <div class="top-concept">
+      <strong>The same digits — two grouping rules.</strong><br>
+      Place the commas yourself to satisfy each system. When correct, the name appears.
+    </div>
+  </div>
+  <div class="top-right" style="gap:5px;flex-wrap:wrap;max-width:340px">
+    <div class="pick-lbl">Number:</div>
+    <button class="num-btn active" data-n="10000000">1 crore</button>
+    <button class="num-btn" data-n="100000">1 lakh</button>
+    <button class="num-btn" data-n="50000000">5 crore</button>
+    <button class="num-btn" data-n="1000000000">1 arab</button>
+    <input class="custom-inp" id="custInp" placeholder="type a number" type="number">
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <!-- two columns -->
+  <div class="columns">
+    <!-- INDIA -->
+    <div class="col india" id="india-col">
+      <div class="col-header">
+        <div><span class="col-flag">🇮🇳</span><span class="col-system">Indian System</span></div>
+        <div class="col-rule">First comma after <strong>3 digits</strong> from right, then every <strong>2 digits</strong></div>
+      </div>
+      <div class="strip-wrap">
+        <div class="digit-strip" id="india-strip"></div>
+      </div>
+      <div class="col-status fs-idle" id="india-status">
+        <span class="cs-icon">👆</span>
+        <span class="cs-text">Click between digits to place commas</span>
+      </div>
+      <div class="name-reveal" id="india-name-reveal">
+        <div class="nr-label">Name</div>
+        <div class="nr-name" id="india-name"></div>
+      </div>
+      <button class="reset-btn" id="india-reset">Clear commas</button>
+    </div>
+
+    <!-- INTERNATIONAL -->
+    <div class="col intl" id="intl-col">
+      <div class="col-header">
+        <div><span class="col-flag">🌐</span><span class="col-system">International System</span></div>
+        <div class="col-rule">Comma every <strong>3 digits</strong> from right, consistently</div>
+      </div>
+      <div class="strip-wrap">
+        <div class="digit-strip" id="intl-strip"></div>
+      </div>
+      <div class="col-status fs-idle" id="intl-status">
+        <span class="cs-icon">👆</span>
+        <span class="cs-text">Click between digits to place commas</span>
+      </div>
+      <div class="name-reveal" id="intl-name-reveal">
+        <div class="nr-label">Name</div>
+        <div class="nr-name" id="intl-name"></div>
+      </div>
+      <button class="reset-btn" id="intl-reset">Clear commas</button>
+    </div>
   </div>
 
-  <div class="card">
-    <div class="concept">
-      <strong>Place the commas yourself.</strong> Both cards show the same number. Click the gaps between digits to add commas — try to match each system's rule. When you get it right, the name appears.
-    </div>
+  <!-- COMPARISON (shows when both solved) -->
+  <div class="compare-panel" id="compare-panel">
+    <div class="cp-title">Same number — two names — both correct</div>
+    <div class="cp-row" id="cp-row"></div>
+    <div class="cp-explain" id="cp-explain"></div>
+  </div>
 
-    <div class="pick-row">
-      <span class="pick-lbl">Pick a number:</span>
-      <button class="num-btn active" data-n="10000000">1,00,00,000</button>
-      <button class="num-btn" data-n="100000">1,00,000</button>
-      <button class="num-btn" data-n="1000000000">1,00,00,00,000</button>
-      <button class="num-btn" data-n="50000000">5,00,00,000</button>
-      <button class="num-btn" data-n="1000000000000">1,00,000 crore</button>
-      <div class="custom-wrap">
-        <input class="custom-inp" id="custInp" placeholder="type any number" type="number">
-      </div>
-    </div>
-
-    <div class="games-grid">
-      <!-- Indian system -->
-      <div class="game-card india" id="india-card">
-        <div class="gc-title">🇮🇳 Indian System</div>
-        <div class="gc-rule">Rule: first comma after <strong>3 digits</strong> from right, then every <strong>2 digits</strong></div>
-        <div class="digit-strip" id="india-strip"></div>
-        <div class="feedback-strip fs-idle" id="india-fb">
-          <span class="fs-icon">👆</span>
-          <span class="fs-text">Click between digits to place commas</span>
-        </div>
-        <div class="fs-name" id="india-name"></div>
-        <button class="reset-btn" onclick="resetGame('india')">Clear commas</button>
-      </div>
-
-      <!-- International system -->
-      <div class="game-card intl" id="intl-card">
-        <div class="gc-title">🌐 International System</div>
-        <div class="gc-rule">Rule: comma every <strong>3 digits</strong> from right, consistently</div>
-        <div class="digit-strip" id="intl-strip"></div>
-        <div class="feedback-strip fs-idle" id="intl-fb">
-          <span class="fs-icon">👆</span>
-          <span class="fs-text">Click between digits to place commas</span>
-        </div>
-        <div class="fs-name" id="intl-name"></div>
-        <button class="reset-btn" onclick="resetGame('intl')">Clear commas</button>
-      </div>
-    </div>
-
-    <!-- Comparison (shows after both solved) -->
-    <div class="compare-card" id="compare-card">
-      <div class="cc-title" id="cc-title">Same number, two names</div>
-      <div id="cc-body"></div>
-    </div>
-
-    <!-- Reference table -->
-    <details style="margin-top:16px">
-      <summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--ink2);padding:8px 0;list-style:none">▸ Reference: Indian ↔ International name table</summary>
-      <table class="ref-table" id="ref-table">
+  <!-- REFERENCE TABLE -->
+  <div class="ref-section">
+    <button class="ref-toggle" id="ref-toggle">
+      <span class="ref-toggle-icon">▶</span>
+      Reference: Indian ↔ International names
+    </button>
+    <div class="ref-body" id="ref-body">
+      <table class="ref-table">
         <thead><tr>
           <th>Power</th>
           <th>Indian name</th>
@@ -224,326 +405,258 @@ h1{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--ink);lett
         </tr></thead>
         <tbody id="ref-tbody"></tbody>
       </table>
-    </details>
-
-    <div class="insight">
-      <strong>Why does this matter?</strong> News headlines in India use "lakh" and "crore." International headlines use "million" and "billion." Understanding both systems lets you instantly convert: 1 crore = 10 million, 100 crore = 1 billion. The only difference is where you place the commas.
     </div>
   </div>
 </div>
 
 <script>
-// ══════════════════════════════════════════
-// DATA
-// ══════════════════════════════════════════
-const IND_RULES = [
-  {exp:0,  name:''},
-  {exp:3,  name:'Thousand',    hindi:'Hazar'},
-  {exp:5,  name:'Lakh',        hindi:'Lakh'},
-  {exp:7,  name:'Crore',       hindi:'Crore'},
-  {exp:9,  name:'Arab',        hindi:'Arab'},
-  {exp:11, name:'Kharab',      hindi:'Kharab'},
-  {exp:13, name:'Neel',        hindi:'Neel'},
+function sup(n){return String(n).split('').map(c=>({'−':'⁻','-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'}[c]||c)).join('')}
+
+// ── DATA ──────────────────────────────────────
+const IND_NAMES=[
+  {exp:0,name:''},{exp:3,name:'Thousand'},{exp:5,name:'Lakh'},
+  {exp:7,name:'Crore'},{exp:9,name:'Arab'},{exp:11,name:'Kharab'},{exp:13,name:'Neel'},
 ];
-const INTL_RULES = [
-  {exp:0,  name:''},
-  {exp:3,  name:'Thousand'},
-  {exp:6,  name:'Million'},
-  {exp:9,  name:'Billion'},
-  {exp:12, name:'Trillion'},
-  {exp:15, name:'Quadrillion'},
+const INTL_NAMES=[
+  {exp:0,name:''},{exp:3,name:'Thousand'},{exp:6,name:'Million'},
+  {exp:9,name:'Billion'},{exp:12,name:'Trillion'},{exp:15,name:'Quadrillion'},
+];
+const REF_ROWS=[
+  {exp:3,ind:'1 Thousand',intl:'1 Thousand'},
+  {exp:4,ind:'10 Thousand',intl:'10 Thousand'},
+  {exp:5,ind:'1 Lakh',intl:'100 Thousand'},
+  {exp:6,ind:'10 Lakh',intl:'1 Million'},
+  {exp:7,ind:'1 Crore',intl:'10 Million'},
+  {exp:8,ind:'10 Crore',intl:'100 Million'},
+  {exp:9,ind:'1 Arab',intl:'1 Billion'},
+  {exp:10,ind:'10 Arab',intl:'10 Billion'},
+  {exp:11,ind:'1 Kharab',intl:'100 Billion'},
+  {exp:12,ind:'10 Kharab',intl:'1 Trillion'},
+  {exp:13,ind:'1 Neel',intl:'10 Trillion'},
 ];
 
-// Indian comma positions (from left, 0-indexed into digit string)
+function fmtCoeff(v){return v===Math.floor(v)?String(Math.floor(v)):v.toFixed(2).replace(/\.?0+$/,'');}
+function indName(n){
+  const rules=[...IND_NAMES].reverse();
+  for(const r of rules)if(n>=Math.pow(10,r.exp)&&r.name)return `${fmtCoeff(n/Math.pow(10,r.exp))} ${r.name}`;
+  return String(n);
+}
+function intlName(n){
+  const rules=[...INTL_NAMES].reverse();
+  for(const r of rules)if(n>=Math.pow(10,r.exp)&&r.name)return `${fmtCoeff(n/Math.pow(10,r.exp))} ${r.name}`;
+  return String(n);
+}
+
+// Correct comma positions (index from left in digit string)
 function indCommaSet(len){
   const s=new Set();
-  if(len<=3) return s;
-  s.add(len-3);
-  let p=len-3;
+  if(len<=3)return s;
+  s.add(len-3);let p=len-3;
   while(p>2){p-=2;s.add(p);}
   return s;
 }
-// International comma positions
 function intlCommaSet(len){
   const s=new Set();
   for(let p=len-3;p>0;p-=3)s.add(p);
   return s;
 }
 
-function indName(n){
-  const rules=[...IND_RULES].reverse();
-  for(const r of rules){if(n>=Math.pow(10,r.exp)&&r.name){const v=n/Math.pow(10,r.exp);return `${fmtCoeff(v)} ${r.name}`;}}
-  return String(n);
-}
-function intlName(n){
-  const rules=[...INTL_RULES].reverse();
-  for(const r of rules){if(n>=Math.pow(10,r.exp)&&r.name){const v=n/Math.pow(10,r.exp);return `${fmtCoeff(v)} ${r.name}`;}}
-  return String(n);
-}
-function fmtCoeff(v){return v===Math.floor(v)?String(Math.floor(v)):v.toFixed(2).replace(/\.?0+$/,'');}
+// ── STATE ──────────────────────────────────────
+let currentNum=10000000;
+let indPlaced=new Set(),intlPlaced=new Set();
+let indSolved=false,intlSolved=false;
 
-function sup(n){return String(n).split('').map(c=>({'−':'⁻','-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'}[c]||c)).join('')}
+// ── BUILD STRIP ────────────────────────────────
+function buildStrip(system){
+  const s=String(currentNum);
+  const len=s.length;
+  const placed=system==='india'?indPlaced:intlPlaced;
+  const correct=system==='india'?indCommaSet(len):intlCommaSet(len);
+  const stripId=system+'-strip';
+  const strip=document.getElementById(stripId);
+  strip.innerHTML='';
 
-// ══════════════════════════════════════════
-// STATE
-// ══════════════════════════════════════════
-let currentNum = 10000000;
-let indPlaced  = new Set();   // user-placed comma positions (index from left)
-let intlPlaced = new Set();
+  s.split('').forEach((d,i)=>{
+    if(i>0){
+      const slot=document.createElement('div');
+      slot.className='ds-slot '+(placed.has(i)?'filled':'empty');
+      slot.dataset.pos=i;
+      if(placed.has(i)&&!correct.has(i))slot.classList.add('wrong');
 
-// ══════════════════════════════════════════
-// BUILD STRIP
-// ══════════════════════════════════════════
-function buildStrip(containerId, system){
-  const container = document.getElementById(containerId);
-  container.innerHTML = '';
-  const s = String(currentNum);
-  const len = s.length;
-
-  s.split('').forEach((d, i) => {
-    // Slot before this digit (except index 0)
-    if(i > 0){
-      const slot = document.createElement('div');
-      slot.className = 'ds-slot ' + (getPlaced(system).has(i) ? 'filled' : 'empty');
-      slot.dataset.pos = i;
-      slot.dataset.system = system;
-
-      const comma = document.createElement('span');
-      comma.className = 'ds-comma';
-      comma.textContent = ',';
+      const comma=document.createElement('span');comma.className='ds-comma';comma.textContent=',';
       slot.appendChild(comma);
-
-      const hint = document.createElement('span');
-      hint.className = 'slot-hint';
-      hint.textContent = '↑';
+      const hint=document.createElement('span');hint.className='slot-hint';hint.textContent='comma';
       slot.appendChild(hint);
-
-      slot.addEventListener('click', () => toggleComma(system, i));
-      container.appendChild(slot);
+      slot.addEventListener('click',()=>toggleComma(system,i));
+      strip.appendChild(slot);
     }
-
-    const dEl = document.createElement('div');
-    dEl.className = 'ds-digit' + (d==='0' ? ' zero' : '');
-    dEl.textContent = d;
-    container.appendChild(dEl);
+    const dEl=document.createElement('div');
+    dEl.className='ds-digit';
+    dEl.textContent=d;
+    strip.appendChild(dEl);
   });
 }
 
-function getPlaced(system){ return system==='india' ? indPlaced : intlPlaced; }
-function getCorrect(system){
-  const len = String(currentNum).length;
-  return system==='india' ? indCommaSet(len) : intlCommaSet(len);
-}
-
-function toggleComma(system, pos){
-  const placed = getPlaced(system);
-  if(placed.has(pos)) placed.delete(pos);
-  else placed.add(pos);
-  refreshStrip(system);
+function toggleComma(system,pos){
+  const placed=system==='india'?indPlaced:intlPlaced;
+  if(placed.has(pos))placed.delete(pos);else placed.add(pos);
+  buildStrip(system);
   checkAnswer(system);
 }
 
-function refreshStrip(system){
-  const cId = system==='india' ? 'india-strip' : 'intl-strip';
-  const container = document.getElementById(cId);
-  const placed = getPlaced(system);
-  const correct = getCorrect(system);
-
-  container.querySelectorAll('.ds-slot').forEach(slot=>{
-    const pos = +slot.dataset.pos;
-    const isFilled = placed.has(pos);
-    const isCorrect = correct.has(pos);
-    slot.className = 'ds-slot ' + (isFilled ? 'filled' : 'empty');
-    if(isFilled && !isCorrect) slot.classList.add('wrong');
-  });
-}
-
-// ══════════════════════════════════════════
-// CHECK ANSWER
-// ══════════════════════════════════════════
 function checkAnswer(system){
-  const placed  = getPlaced(system);
-  const correct = getCorrect(system);
-  const fb      = document.getElementById(system==='india'?'india-fb':'intl-fb');
-  const nameEl  = document.getElementById(system==='india'?'india-name':'intl-name');
-  const card    = document.getElementById(system==='india'?'india-card':'intl-card');
+  const placed=system==='india'?indPlaced:intlPlaced;
+  const correct=system==='india'?indCommaSet(String(currentNum).length):intlCommaSet(String(currentNum).length);
+  const status=document.getElementById(system+'-status');
+  const nameReveal=document.getElementById(system+'-name-reveal');
+  const namEl=document.getElementById(system+'-name');
 
-  // Compare sets
-  const placedArr  = [...placed].sort();
-  const correctArr = [...correct].sort();
-  const isExact    = placedArr.join(',') === correctArr.join(',');
-  const wrongOnes  = placedArr.filter(p=>!correct.has(p));
-  const missingOnes= correctArr.filter(p=>!placed.has(p));
+  const placedArr=[...placed].sort((a,b)=>a-b);
+  const correctArr=[...correct].sort((a,b)=>a-b);
+  const isExact=placedArr.join(',')===correctArr.join(',');
+  const wrongOnes=placedArr.filter(p=>!correct.has(p));
+  const missingOnes=correctArr.filter(p=>!placed.has(p));
 
-  if(isExact && correct.size > 0){
-    // Solved!
-    fb.className = 'feedback-strip fs-correct';
-    const name = system==='india' ? indName(currentNum) : intlName(currentNum);
-    fb.innerHTML = `<span class="fs-icon">✓</span><span class="fs-text">${name}</span>`;
-    nameEl.style.display = 'block';
-    nameEl.textContent = name;
-    card.classList.add('solved');
+  if(isExact&&correct.size>0){
+    status.className='col-status correct';
+    const name=system==='india'?indName(currentNum):intlName(currentNum);
+    status.innerHTML=`<span class="cs-icon">✓</span><span class="cs-text">${name}</span>`;
+    namEl.textContent=name;
+    nameReveal.classList.add('show');
+    if(system==='india')indSolved=true;else intlSolved=true;
     checkBothSolved();
-  } else if(placed.size === 0){
-    fb.className = 'feedback-strip fs-idle';
-    fb.innerHTML = '<span class="fs-icon">👆</span><span class="fs-text">Click between digits to place commas</span>';
-    nameEl.style.display = 'none';
-    card.classList.remove('solved');
-  } else if(wrongOnes.length > 0){
-    fb.className = 'feedback-strip fs-wrong';
-    fb.innerHTML = `<span class="fs-icon">✗</span><span class="fs-text">${wrongOnes.length} comma${wrongOnes.length>1?'s':''} in wrong place${wrongOnes.length>1?'s':''}. Remove red commas and try again.</span>`;
-    nameEl.style.display = 'none';
-    card.classList.remove('solved');
-  } else if(missingOnes.length > 0){
-    const n = missingOnes.length;
-    fb.className = 'feedback-strip fs-partial';
-    fb.innerHTML = `<span class="fs-icon">→</span><span class="fs-text">${n} more comma${n>1?'s':''} needed.</span>`;
-    nameEl.style.display = 'none';
-    card.classList.remove('solved');
-  } else if(correct.size === 0){
-    // Number too small to need commas
-    const name = system==='india' ? indName(currentNum) : intlName(currentNum);
-    fb.className = 'feedback-strip fs-correct';
-    fb.innerHTML = `<span class="fs-icon">✓</span><span class="fs-text">No commas needed — ${name}</span>`;
-    card.classList.add('solved');
+  } else if(placed.size===0){
+    status.className='col-status';
+    status.innerHTML='<span class="cs-icon">👆</span><span class="cs-text">Click between digits to place commas</span>';
+    nameReveal.classList.remove('show');
+    if(system==='india')indSolved=false;else intlSolved=false;
+    document.getElementById('compare-panel').classList.remove('show');
+  } else if(wrongOnes.length>0){
+    status.className='col-status wrong';
+    status.innerHTML=`<span class="cs-icon">✗</span><span class="cs-text">${wrongOnes.length} comma${wrongOnes.length>1?'s':''} in the wrong place — remove them (click to toggle)</span>`;
+    nameReveal.classList.remove('show');
+    if(system==='india')indSolved=false;else intlSolved=false;
+  } else if(missingOnes.length>0){
+    status.className='col-status partial';
+    status.innerHTML=`<span class="cs-icon">→</span><span class="cs-text">${missingOnes.length} more comma${missingOnes.length>1?'s':''} needed</span>`;
+    nameReveal.classList.remove('show');
+  } else if(correct.size===0){
+    status.className='col-status correct';
+    const name=system==='india'?indName(currentNum):intlName(currentNum);
+    status.innerHTML=`<span class="cs-icon">✓</span><span class="cs-text">No commas needed — ${name}</span>`;
+    namEl.textContent=name;nameReveal.classList.add('show');
+    if(system==='india')indSolved=true;else intlSolved=true;
     checkBothSolved();
   }
 }
 
 function checkBothSolved(){
-  const indSolved  = getPlaced('india').size  > 0 || getCorrect('india').size  === 0;
-  const intlSolved = getPlaced('intl').size > 0 || getCorrect('intl').size === 0;
-
-  // More precise: check if india-card has 'solved' class
-  const indCard  = document.getElementById('india-card');
-  const intlCard = document.getElementById('intl-card');
-
-  if(indCard.classList.contains('solved') && intlCard.classList.contains('solved')){
-    showComparison();
-  }
+  const iC=document.getElementById('india-col').classList.contains('correct-col');
+  const itC=document.getElementById('intl-col').classList.contains('correct-col');
+  // Use status classes instead
+  const indOk=document.getElementById('india-status').classList.contains('correct');
+  const intlOk=document.getElementById('intl-status').classList.contains('correct');
+  if(indOk&&intlOk)showComparison();
 }
 
 function showComparison(){
-  const cmp = document.getElementById('compare-card');
-  cmp.classList.add('show');
-  const n = currentNum;
-  const exp = Math.floor(Math.log10(n));
-  const indN = indName(n);
-  const intlN = intlName(n);
+  const n=currentNum;
+  const s=String(n);
+  const len=s.length;
+  const iC=[...indCommaSet(len)].sort((a,b)=>a-b);
+  const itC=[...intlCommaSet(len)].sort((a,b)=>a-b);
 
-  const s = String(n);
-  const len = s.length;
-  const iC = [...indCommaSet(len)].sort();
-  const itC = [...intlCommaSet(len)].sort();
-
-  function fmt(digits, commas){
+  function fmtWith(digits,commas){
     return digits.split('').map((d,i)=>(commas.includes(i)?',':'')+d).join('');
   }
 
-  document.getElementById('cc-title').textContent = `Same number, two names — both correct!`;
-  document.getElementById('cc-body').innerHTML = `
-    <div class="cc-row">
-      <div style="flex:1">
-        <div class="cc-system">🇮🇳 Indian</div>
-        <div class="cc-number ind">${fmt(s,iC)}</div>
-        <div class="cc-name">${indN}</div>
-      </div>
-      <div class="cc-vs">≡</div>
-      <div style="flex:1">
-        <div class="cc-system">🌐 International</div>
-        <div class="cc-number inl">${fmt(s,itC)}</div>
-        <div class="cc-name">${intlN}</div>
-      </div>
+  const indN=indName(n),intlN=intlName(n);
+  const exp=Math.round(Math.log10(n));
+
+  document.getElementById('cp-row').innerHTML=`
+    <div class="cp-item india">
+      <div class="cpi-sys">🇮🇳 Indian</div>
+      <div class="cpi-num">${fmtWith(s,iC)}</div>
+      <div class="cpi-name">${indN}</div>
     </div>
-    <div style="margin-top:10px;font-size:13px;color:var(--ink2);line-height:1.6">
-      <strong style="color:var(--ink)">Why different names?</strong><br>
-      India groups: <strong>3 digits</strong> from right, then <strong>2+2+2…</strong> going left.<br>
-      World groups: <strong>3+3+3…</strong> all the way left.<br>
-      Same digits, different brackets → different names, same value: <strong>10${sup(exp)}</strong>.
+    <div class="cp-equiv">≡</div>
+    <div class="cp-item intl">
+      <div class="cpi-sys">🌐 International</div>
+      <div class="cpi-num">${fmtWith(s,itC)}</div>
+      <div class="cpi-name">${intlN}</div>
     </div>
   `;
-}
+  document.getElementById('cp-explain').innerHTML=
+    `<strong>Why different names?</strong><br>
+    India groups: <strong>3 from right</strong>, then <strong>2+2+2…</strong> going left.<br>
+    World groups: <strong>3+3+3…</strong> all the way left.<br>
+    Same digits, different brackets → different names, same value: <strong>10${sup(exp)}</strong>.`;
 
-function resetGame(system){
-  if(system==='india') indPlaced.clear();
-  else intlPlaced.clear();
-  buildStrip(system==='india'?'india-strip':'intl-strip', system);
-  document.getElementById(system==='india'?'india-fb':'intl-fb').className='feedback-strip fs-idle';
-  document.getElementById(system==='india'?'india-fb':'intl-fb').innerHTML='<span class="fs-icon">👆</span><span class="fs-text">Click between digits to place commas</span>';
-  document.getElementById(system==='india'?'india-name':'intl-name').style.display='none';
-  document.getElementById(system==='india'?'india-card':'intl-card').classList.remove('solved');
-  document.getElementById('compare-card').classList.remove('show');
-}
-
-// ══════════════════════════════════════════
-// LOAD NUMBER
-// ══════════════════════════════════════════
-function loadNumber(n){
-  currentNum = n;
-  indPlaced.clear();
-  intlPlaced.clear();
-  buildStrip('india-strip','india');
-  buildStrip('intl-strip','intl');
-  // Reset both
-  ['india','intl'].forEach(sys=>{
-    document.getElementById(sys==='india'?'india-fb':'intl-fb').className='feedback-strip fs-idle';
-    document.getElementById(sys==='india'?'india-fb':'intl-fb').innerHTML='<span class="fs-icon">👆</span><span class="fs-text">Click between digits to place commas</span>';
-    document.getElementById(sys==='india'?'india-name':'intl-name').style.display='none';
-    document.getElementById(sys==='india'?'india-card':'intl-card').classList.remove('solved');
-  });
-  document.getElementById('compare-card').classList.remove('show');
-
-  // If number is small (< 1000), auto-solve with no commas
-  const len = String(Math.round(n)).length;
-  if(len <= 3){
-    ['india','intl'].forEach(sys=>{
-      const fb=document.getElementById(sys==='india'?'india-fb':'intl-fb');
-      fb.className='feedback-strip fs-correct';
-      fb.innerHTML='<span class="fs-icon">✓</span><span class="fs-text">No commas needed for small numbers</span>';
-      document.getElementById(sys==='india'?'india-card':'intl-card').classList.add('solved');
-    });
-    showComparison();
-  }
-
-  // Highlight active row in reference table
+  document.getElementById('compare-panel').classList.add('show');
   buildRefTable(n);
 }
 
-// ══════════════════════════════════════════
-// REFERENCE TABLE
-// ══════════════════════════════════════════
+function resetGame(system){
+  if(system==='india')indPlaced.clear(),indSolved=false;
+  else intlPlaced.clear(),intlSolved=false;
+  buildStrip(system);
+  document.getElementById(system+'-status').className='col-status';
+  document.getElementById(system+'-status').innerHTML='<span class="cs-icon">👆</span><span class="cs-text">Click between digits to place commas</span>';
+  document.getElementById(system+'-name-reveal').classList.remove('show');
+  document.getElementById('compare-panel').classList.remove('show');
+}
+
+document.getElementById('india-reset').addEventListener('click',()=>resetGame('india'));
+document.getElementById('intl-reset').addEventListener('click',()=>resetGame('intl'));
+
+// ── LOAD NUMBER ────────────────────────────────
+function loadNumber(n){
+  currentNum=n;
+  indPlaced.clear();intlPlaced.clear();indSolved=false;intlSolved=false;
+  buildStrip('india');buildStrip('intl');
+  ['india','intl'].forEach(sys=>{
+    document.getElementById(sys+'-status').className='col-status';
+    document.getElementById(sys+'-status').innerHTML='<span class="cs-icon">👆</span><span class="cs-text">Click between digits to place commas</span>';
+    document.getElementById(sys+'-name-reveal').classList.remove('show');
+  });
+  document.getElementById('compare-panel').classList.remove('show');
+  const len=String(Math.round(n)).length;
+  if(len<=3){
+    ['india','intl'].forEach(sys=>{
+      const st=document.getElementById(sys+'-status');
+      const name=sys==='india'?indName(n):intlName(n);
+      st.className='col-status correct';
+      st.innerHTML=`<span class="cs-icon">✓</span><span class="cs-text">No commas needed — ${name}</span>`;
+      document.getElementById(sys+'-name').textContent=name;
+      document.getElementById(sys+'-name-reveal').classList.add('show');
+    });
+    indSolved=true;intlSolved=true;showComparison();
+  }
+  buildRefTable(n);
+}
+
+// ── REF TABLE ─────────────────────────────────
 function buildRefTable(highlight){
-  const tbody = document.getElementById('ref-tbody');
-  tbody.innerHTML = '';
-  const REFS = [
-    {exp:3,  ind:'1 Thousand',    intl:'1 Thousand'},
-    {exp:4,  ind:'10 Thousand',   intl:'10 Thousand'},
-    {exp:5,  ind:'1 Lakh',        intl:'100 Thousand'},
-    {exp:6,  ind:'10 Lakh',       intl:'1 Million'},
-    {exp:7,  ind:'1 Crore',       intl:'10 Million'},
-    {exp:8,  ind:'10 Crore',      intl:'100 Million'},
-    {exp:9,  ind:'1 Arab',        intl:'1 Billion'},
-    {exp:10, ind:'10 Arab',       intl:'10 Billion'},
-    {exp:11, ind:'1 Kharab',      intl:'100 Billion'},
-    {exp:12, ind:'10 Kharab',     intl:'1 Trillion'},
-    {exp:13, ind:'1 Neel',        intl:'10 Trillion'},
-  ];
-  const hlExp = Math.round(Math.log10(highlight));
-  REFS.forEach(r=>{
-    const tr = document.createElement('tr');
-    if(Math.abs(r.exp - hlExp) <= 1) tr.className = 'active-row';
-    tr.innerHTML = `
-      <td class="exp-col">10${sup(r.exp)}</td>
-      <td class="ind-col">${r.ind}</td>
-      <td class="inl-col">${r.intl}</td>
-    `;
+  const tbody=document.getElementById('ref-tbody');
+  tbody.innerHTML='';
+  const hlExp=Math.round(Math.log10(highlight));
+  REF_ROWS.forEach(r=>{
+    const tr=document.createElement('tr');
+    if(Math.abs(r.exp-hlExp)<=1)tr.className='hi';
+    tr.innerHTML=`<td class="exp-c">10${sup(r.exp)}</td><td class="ind-c">${r.ind}</td><td class="intl-c">${r.intl}</td>`;
     tbody.appendChild(tr);
   });
 }
 
-// ══════════════════════════════════════════
-// EVENTS
-// ══════════════════════════════════════════
+// ── REF TOGGLE ────────────────────────────────
+document.getElementById('ref-toggle').addEventListener('click',()=>{
+  const tog=document.getElementById('ref-toggle');
+  const body=document.getElementById('ref-body');
+  tog.classList.toggle('open');
+  body.classList.toggle('show');
+});
+
+// ── EVENTS ────────────────────────────────────
 document.querySelectorAll('.num-btn').forEach(btn=>{
   btn.addEventListener('click',()=>{
     document.querySelectorAll('.num-btn').forEach(b=>b.classList.remove('active'));
@@ -551,19 +664,15 @@ document.querySelectorAll('.num-btn').forEach(btn=>{
     loadNumber(+btn.dataset.n);
   });
 });
-
-document.getElementById('custInp').addEventListener('input', e=>{
-  const v = parseFloat(e.target.value);
-  if(!isNaN(v) && v >= 1000 && v < 1e18){
+document.getElementById('custInp').addEventListener('input',e=>{
+  const v=parseFloat(e.target.value);
+  if(!isNaN(v)&&v>=100&&v<1e18){
     document.querySelectorAll('.num-btn').forEach(b=>b.classList.remove('active'));
     loadNumber(Math.round(v));
   }
 });
 
-// ══════════════════════════════════════════
-// INIT
-// ══════════════════════════════════════════
-window.resetGame = resetGame;
+// ── INIT ──────────────────────────────────────
 loadNumber(10000000);
 </script>
 </body>
