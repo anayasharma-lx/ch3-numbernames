@@ -3,143 +3,215 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Number Names</title>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<title>Number Names — Ganita Prakash Grade 8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700;9..40,800&family=DM+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --forest:#0a1a0e;--forest2:#0f2014;--forest3:#162a1a;--grove:#2a4830;--grove2:#5a8060;
-  --fern:#4a7858;--leaf:#5a9860;--leaf2:#78c080;--ivory:#f4f0e4;--ivory2:#ece4d0;
-  --parch:#c8bca0;--gold:#c89830;--gold2:#e8c060;
-  --india:#2050a0;--india2:#4080d0;--intl:#804010;--intl2:#d06020;--red:#c03020;
-  --serif:"Instrument Serif",Georgia,serif;--mono:"Space Mono",ui-monospace,monospace;
+  --bg:#fdf8f0;--card:#fff;--canvas:#f2efe8;--ink:#1a1a1a;--ink2:#444;--ink3:#888;
+  --teal:#1a9e8f;--coral:#e8604c;--gold:#d4920a;--violet:#7c5cbf;--sky:#3d8fd6;
+  --india:#2a6ac0;--intl:#b85010;
+  --india-bg:rgba(42,106,192,.12);--intl-bg:rgba(184,80,16,.12);
+  --teal-bg:rgba(26,158,143,.12);--gold-bg:rgba(212,146,10,.12);
+  --sans:'DM Sans',system-ui,sans-serif;--mono:'DM Mono',monospace;
+  --brd:3px solid var(--ink);--r:14px;
 }
 html,body{width:100%;height:100%;overflow:hidden}
-body{font-family:var(--serif);background:var(--forest);color:var(--ivory);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;position:fixed;inset:0}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(ellipse at 20% 40%,rgba(200,152,48,.04) 0%,transparent 55%)}
-.top{position:relative;z-index:10;border-bottom:1px solid var(--grove);background:var(--forest2);flex-shrink:0;display:flex;align-items:stretch}
-.top-left{padding:10px 18px;border-right:1px solid var(--grove);display:flex;flex-direction:column;justify-content:center;min-width:180px}
-.top-ch{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--grove2);font-family:var(--mono)}
-.top-title{font-size:18px;color:var(--ivory);line-height:1.1}
-.top-center{flex:1;padding:10px 20px;display:flex;align-items:center}
-.top-concept{font-style:italic;font-size:13px;color:var(--parch);line-height:1.6;border-left:2px solid var(--grove2);padding-left:12px}
-.top-concept strong{font-style:normal;color:var(--gold2);font-family:var(--mono);font-size:10px}
-.top-right{border-left:1px solid var(--grove);padding:10px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:360px}
-.pick-lbl{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--grove2);font-family:var(--mono)}
-.num-btn{padding:5px 12px;background:var(--forest3);border:1px solid var(--grove);border-radius:3px;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--parch);cursor:pointer;transition:all .12s}
-.num-btn:hover{border-color:var(--fern);color:var(--ivory2)}.num-btn.active{background:var(--grove);border-color:var(--leaf);color:var(--ivory)}
-.custom-inp{width:130px;padding:5px 10px;border:1px solid var(--grove);border-radius:3px;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ivory);background:var(--forest3);outline:none}
-.custom-inp:focus{border-color:var(--fern)}.custom-inp::placeholder{color:var(--grove2);font-weight:400}
-.main{flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative;z-index:5}
-.columns{flex:1;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
-.col{display:flex;flex-direction:column;overflow:hidden}.col.india{border-right:1px solid var(--grove)}
-.col-header{padding:12px 18px;border-bottom:1px solid var(--grove);background:var(--forest2);flex-shrink:0}
-.col-flag{font-size:15px;margin-right:6px}.col-system{font-size:11px;font-weight:700;letter-spacing:.06em;font-family:var(--mono)}
-.col.india .col-system{color:var(--india2)}.col.intl .col-system{color:var(--intl2)}
-.col-rule{font-size:11px;color:var(--parch);font-style:italic;margin-top:3px;line-height:1.4}
-.col-rule strong{font-style:normal;font-family:var(--mono);font-size:10px}
-.strip-wrap{padding:16px 18px 10px;flex-shrink:0}
-.digit-strip{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:0;padding:12px 8px;background:var(--forest3);border:1px solid var(--grove);border-radius:4px;overflow-x:auto;min-height:64px}
-.digit-strip::-webkit-scrollbar{height:3px}.digit-strip::-webkit-scrollbar-thumb{background:var(--grove)}
-.ds-digit{font-family:var(--mono);font-size:26px;font-weight:700;color:var(--ivory2);width:32px;text-align:center;flex-shrink:0;line-height:1;transition:color .18s}
-.ds-slot{width:20px;height:46px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;position:relative;transition:all .14s;border-radius:3px}
-.ds-slot:hover{background:rgba(255,255,255,.05)}
-.ds-comma{font-family:var(--mono);font-size:26px;font-weight:700;line-height:1;transition:all .2s;opacity:0}
-.col.india .ds-comma{color:var(--india2)}.col.intl .ds-comma{color:var(--intl2)}
-.ds-slot.filled .ds-comma{opacity:1}.ds-slot.wrong .ds-comma{color:var(--red)!important;opacity:1}
-.col-status{padding:10px 18px;margin:0 18px 10px;border:1px solid var(--grove);border-radius:3px;display:flex;align-items:center;gap:8px;font-size:12px;font-family:var(--mono);color:var(--parch);background:var(--forest3);transition:all .3s;flex-shrink:0;min-height:46px;line-height:1.5}
-.cs-icon{font-size:18px;flex-shrink:0}.cs-text{flex:1}
-.col-status.partial{background:rgba(200,152,48,.08);border-color:var(--gold);color:var(--gold2)}
-.col-status.wrong{background:rgba(192,48,32,.08);border-color:var(--red);color:#f07070}
-.col-status.correct{border-color:var(--leaf2);background:rgba(90,152,96,.12);color:var(--leaf2)}
-.col.india .col-status.correct{border-color:var(--india2);background:rgba(64,128,208,.1);color:var(--india2)}
-.col.intl .col-status.correct{border-color:var(--intl2);background:rgba(208,96,32,.1);color:var(--intl2)}
-.name-reveal{padding:0 18px 14px;flex-shrink:0;display:none}.name-reveal.show{display:block}
-.nr-label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--grove2);font-family:var(--mono);margin-bottom:4px}
-.nr-name{font-size:28px;line-height:1.1;transition:all .3s}
-.col.india .nr-name{color:var(--india2)}.col.intl .nr-name{color:var(--intl2)}
-.reset-btn{margin:0 18px 14px;flex-shrink:0;padding:5px 12px;align-self:flex-start;border:1px solid var(--grove);border-radius:3px;background:transparent;font-family:var(--mono);font-size:10px;font-weight:700;color:var(--grove2);cursor:pointer;letter-spacing:.06em;transition:all .12s}
-.reset-btn:hover{border-color:var(--fern);color:var(--parch)}
-.compare-panel{display:none;border-top:1px solid var(--grove);background:var(--forest2);padding:14px 20px;flex-shrink:0}
-.compare-panel.show{display:block}
-.cp-title{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-family:var(--mono);margin-bottom:10px;font-weight:700}
-.cp-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.cp-item{flex:1;min-width:160px}
-.cpi-sys{font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-family:var(--mono);margin-bottom:3px}
-.cp-item.india .cpi-sys{color:var(--india2)}.cp-item.intl .cpi-sys{color:var(--intl2)}
-.cpi-num{font-family:var(--mono);font-size:18px;font-weight:700;margin-bottom:2px}
-.cp-item.india .cpi-num{color:var(--india2)}.cp-item.intl .cpi-num{color:var(--intl2)}
-.cpi-name{font-size:15px;color:var(--ivory2)}.cp-equiv{font-family:var(--mono);font-size:18px;color:var(--gold);font-weight:700;align-self:center}
-.cp-explain{margin-top:8px;font-size:11px;color:var(--parch);font-family:var(--mono);line-height:1.6;border-top:1px solid var(--grove);padding-top:8px}
-.cp-explain strong{color:var(--gold2)}
-.ref-section{border-top:1px solid var(--grove);flex-shrink:0}
-.ref-toggle{width:100%;padding:10px 18px;background:transparent;border:none;display:flex;align-items:center;gap:8px;cursor:pointer;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--grove2);text-align:left;transition:color .12s}
-.ref-toggle:hover{color:var(--parch)}.ref-toggle-icon{transition:transform .2s}.ref-toggle.open .ref-toggle-icon{transform:rotate(90deg)}
-.ref-body{display:none}.ref-body.show{display:block}
-.ref-table{width:100%;border-collapse:collapse;font-size:11px}
-.ref-table th{padding:6px 14px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--grove2);font-family:var(--mono);background:var(--forest2);border-bottom:1px solid var(--grove);text-align:left}
-.ref-table td{padding:5px 14px;border-bottom:1px solid rgba(42,72,48,.5);font-family:var(--mono);color:var(--parch)}
-.ref-table tr.hi td{background:rgba(200,152,48,.07)}.ref-table tr:last-child td{border-bottom:none}
-.ind-c{color:var(--india2);font-weight:700}.intl-c{color:var(--intl2);font-weight:700}.exp-c{color:var(--grove2)}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;position:fixed;inset:0}
 
-/* M */
-@media(max-width:768px){html,body{overflow:auto;height:auto}body{position:static;display:flex;flex-direction:column;min-height:100dvh}.top{flex-wrap:wrap;height:auto}.top-left{padding:8px 14px;min-width:0;border-right:none;border-bottom:1px solid var(--grove)}.top-title{font-size:16px}.top-center{display:none}.top-right{border-left:none;border-top:1px solid var(--grove);padding:8px 14px;flex-wrap:wrap;gap:5px;max-width:none}.num-btn{padding:4px 9px;font-size:11px}.custom-inp{width:100px}.main{overflow:auto;flex-direction:column}.columns{grid-template-columns:1fr;overflow:visible}.col.india{border-right:none;border-bottom:1px solid var(--grove)}.strip-wrap{padding:10px 14px}.digit-strip{padding:10px 6px;min-height:54px}.ds-digit{font-size:22px;width:28px}.ds-slot{width:16px}.col-status{margin:0 14px 8px;font-size:11px}.name-reveal{padding:0 14px 10px}.nr-name{font-size:22px}.reset-btn{margin:0 14px 10px}.compare-panel{padding:10px 14px}.cp-row{gap:12px}.cpi-num{font-size:15px}.cpi-name{font-size:13px}.ref-table th,.ref-table td{padding:4px 10px;font-size:11px}}@media(max-width:480px){.ds-digit{font-size:18px;width:22px}.nr-name{font-size:18px}}
-.ds-slot:hover .slot-hint{opacity:1}
-.slot-hint{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--grove2);opacity:0;transition:opacity .14s;white-space:nowrap;font-family:var(--mono)}
+/* ── COMIC HEADER ── */
+.top-strip{
+  display:flex;align-items:center;gap:14px;padding:13px 22px 11px;flex-shrink:0;flex-wrap:wrap;
+  background:var(--ink);color:#fff;position:relative;overflow:hidden;
+}
+.top-strip::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.18) 1px,transparent 1px);background-size:6px 6px;opacity:.5;pointer-events:none}
+.ts-tag{font-family:var(--mono);font-size:13px;font-weight:700;padding:5px 13px;border-radius:20px;border:2px solid rgba(255,255,255,.35);color:rgba(255,255,255,.7);position:relative}
+.ts-title{font-size:24px;font-weight:800;flex:1;min-width:160px;position:relative;letter-spacing:-.01em}
+
+/* number picker */
+.pick-bar{display:flex;align-items:center;gap:10px;padding:10px 22px;border-bottom:var(--brd);flex-wrap:wrap;background:var(--card)}
+.pick-lbl{font-size:14px;font-weight:700;color:var(--ink3)}
+.num-btn{padding:8px 16px;background:var(--bg);border:var(--brd);border-radius:10px;font-family:var(--mono);font-size:14px;font-weight:700;color:var(--ink2);cursor:pointer;transition:all .12s;min-height:44px}
+.num-btn:hover{background:var(--gold-bg);border-color:var(--gold)}
+.num-btn.active{background:var(--gold);border-color:var(--gold);color:#fff}
+.custom-inp{width:140px;height:44px;padding:0 12px;border:var(--brd);border-radius:10px;font-family:var(--mono);font-size:14px;font-weight:700;color:var(--ink);background:var(--card);outline:none}
+.custom-inp:focus{border-color:var(--gold)}::placeholder{color:var(--ink3)}
+
+/* ── MAIN: two panels stacked ── */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+
+/* Active panel */
+.active-panel{display:flex;gap:0;flex:1;overflow:hidden;border-bottom:var(--brd)}
+.sys-panel{flex:1;display:flex;flex-direction:column;overflow:hidden;padding:0}
+.sys-panel.india{border-right:var(--brd)}
+
+/* system header */
+.sys-header{padding:12px 20px;border-bottom:2px solid #e0dcd4;display:flex;align-items:center;gap:10px;background:var(--card);flex-shrink:0}
+.sys-flag{font-size:16px}
+.sys-name{font-size:15px;font-weight:700}
+.sys-panel.india .sys-name{color:var(--india)}
+.sys-panel.intl .sys-name{color:var(--intl)}
+.sys-rule{font-size:13px;color:var(--ink3);flex:1;text-align:right}
+.sys-rule strong{font-weight:700;color:var(--ink2)}
+
+/* Digit display area — full width, big digits */
+.digit-area{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px;gap:16px;position:relative}
+
+/* The giant digit strip with comma slots */
+.digit-strip-wrap{display:flex;align-items:center;justify-content:center;gap:0;position:relative}
+.digit-el{
+  font-family:var(--mono);font-weight:700;font-size:48px;color:var(--ink);line-height:1;
+  padding:10px 6px;background:var(--card);border-top:var(--brd);border-bottom:var(--brd);
+  border-right:1px solid #e0dcd4;border-left:none;transition:color .25s,background .25s;
+  cursor:default;
+}
+.digit-el:first-child,.digit-el.after-comma{border-left:var(--brd)}
+/* each digit group gets a tinted background when comma placed correctly */
+.digit-el.grp-0{background:#fff}
+.digit-el.grp-1{background:rgba(26,106,192,.06)}
+.digit-el.grp-2{background:rgba(184,80,16,.06)}
+.digit-el.grp-3{background:rgba(212,146,10,.08)}
+.digit-el.grp-4{background:rgba(26,158,143,.06)}
+
+.comma-slot{
+  width:26px;height:80px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;position:relative;transition:background .12s;border-radius:6px;flex-shrink:0;
+  z-index:2;
+}
+.comma-slot:hover{background:rgba(0,0,0,.06)}
+.comma-glyph{font-family:var(--mono);font-size:48px;font-weight:700;line-height:1;opacity:0;transition:opacity .2s,color .2s;user-select:none}
+.sys-panel.india .comma-glyph{color:var(--india)}
+.sys-panel.intl .comma-glyph{color:var(--intl)}
+.comma-slot.placed .comma-glyph{opacity:1}
+.comma-slot.wrong .comma-glyph{color:var(--coral) !important;opacity:1}
+.comma-slot.ghost:hover .comma-glyph{opacity:.25}
+
+/* Status pill */
+.status-pill{
+  padding:10px 20px;border:var(--brd);border-radius:var(--r);
+  font-size:15px;font-weight:700;color:var(--ink2);background:var(--card);
+  display:flex;align-items:center;gap:10px;min-width:280px;text-align:center;justify-content:center;
+  transition:all .3s;
+}
+.status-pill.partial{border-color:var(--gold);background:var(--gold-bg);color:var(--gold)}
+.status-pill.wrong{border-color:var(--coral);background:rgba(232,96,76,.12);color:var(--coral)}
+.status-pill.correct{border-color:var(--teal);background:var(--teal-bg);color:var(--teal)}
+.sys-panel.india .status-pill.correct{border-color:var(--india);background:var(--india-bg);color:var(--india)}
+.sys-panel.intl .status-pill.correct{border-color:var(--intl);background:var(--intl-bg);color:var(--intl)}
+
+/* Name reveal — big comic style */
+.name-reveal{display:none;flex-direction:column;align-items:center;gap:4px}
+.name-reveal.show{display:flex}
+.nr-lbl{font-size:12px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em}
+.nr-name{font-size:30px;font-weight:800;line-height:1}
+.sys-panel.india .nr-name{color:var(--india)}
+.sys-panel.intl .nr-name{color:var(--intl)}
+
+.clear-btn{padding:6px 14px;border:2px solid #e0dcd4;border-radius:8px;background:transparent;font-family:var(--sans);font-size:13px;font-weight:700;color:var(--ink3);cursor:pointer;transition:all .12s;min-height:36px}
+.clear-btn:hover{border-color:var(--ink);color:var(--ink)}
+
+/* ── COMPARE PANEL ── */
+.compare-panel{display:none;border-top:2px solid #e0dcd4;padding:14px 22px;background:var(--card);flex-shrink:0}
+.compare-panel.show{display:block}
+.cp-head{font-size:13px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.cp-body{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.cp-item{flex:1;min-width:160px}
+.cpi-sys{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.cp-item.india .cpi-sys{color:var(--india)}.cp-item.intl .cpi-sys{color:var(--intl)}
+.cpi-num{font-family:var(--mono);font-size:22px;font-weight:700;margin-bottom:1px}
+.cp-item.india .cpi-num{color:var(--india)}.cp-item.intl .cpi-num{color:var(--intl)}
+.cpi-name{font-size:15px;color:var(--ink2)}
+.cp-eq{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--gold)}
+.cp-explain{margin-top:8px;font-size:13px;color:var(--ink3);line-height:1.6;padding-top:8px;border-top:2px solid #e0dcd4}
+.cp-explain strong{color:var(--gold);font-weight:700}
+
+/* ── REFERENCE ── */
+.ref-section{border-top:2px solid #e0dcd4;flex-shrink:0}
+.ref-toggle{width:100%;padding:10px 22px;background:transparent;border:none;display:flex;align-items:center;gap:8px;cursor:pointer;font-family:var(--sans);font-size:14px;font-weight:700;color:var(--ink3);text-align:left}
+.ref-toggle:hover{color:var(--ink)}.ref-arrow{transition:transform .2s}.ref-toggle.open .ref-arrow{transform:rotate(90deg)}
+.ref-body{display:none;overflow-x:auto}.ref-body.show{display:block}
+.ref-table{width:100%;border-collapse:collapse;font-size:13px}
+.ref-table th{padding:6px 16px;font-size:12px;font-weight:700;color:var(--ink3);background:var(--canvas);border-bottom:2px solid #e0dcd4;text-align:left}
+.ref-table td{padding:5px 16px;border-bottom:1px solid #e0dcd4;font-family:var(--mono);color:var(--ink2)}
+.ref-table tr.hi td{background:var(--gold-bg)}.ref-table tr:last-child td{border-bottom:none}
+.ind-c{color:var(--india);font-weight:700}.intl-c{color:var(--intl);font-weight:700}.exp-c{color:var(--ink3)}
+
+@media(max-width:768px){
+  html,body{overflow:auto;height:auto}body{position:static;display:flex;flex-direction:column;min-height:100dvh}
+  .ts-title{font-size:20px}
+  .active-panel{flex-direction:column}
+  .sys-panel.india{border-right:none;border-bottom:var(--brd)}
+  .digit-el{font-size:32px;padding:8px 4px}
+  .comma-slot{width:18px;height:56px}
+  .comma-glyph{font-size:32px}
+  .nr-name{font-size:22px}
+  .status-pill{min-width:0;font-size:14px}
+}
 </style>
 </head>
 <body>
-<div class="top">
-  <div class="top-left"><div class="top-ch">Ch-02 Power Play</div><div class="top-title">Number Names<br><em>Two Systems</em></div></div>
-  <div class="top-center"><div class="top-concept"><strong>Same digits, two grouping rules.</strong><br>Place the commas yourself. When correct, the name appears.</div></div>
-  <div class="top-right">
-    <div class="pick-lbl">Number:</div>
-    <button class="num-btn active" data-n="10000000">1 crore</button>
-    <button class="num-btn" data-n="100000">1 lakh</button>
-    <button class="num-btn" data-n="50000000">5 crore</button>
-    <button class="num-btn" data-n="1000000000">1 arab</button>
-    <input class="custom-inp" id="custInp" placeholder="type a number" type="number">
-  </div>
+<div class="top-strip">
+  <span class="ts-tag">Ch 3</span>
+  <div class="ts-title">Number Names — Two Systems</div>
+</div>
+<div class="pick-bar">
+  <span class="pick-lbl">Number:</span>
+  <button class="num-btn active" data-n="10000000">1 crore</button>
+  <button class="num-btn" data-n="100000">1 lakh</button>
+  <button class="num-btn" data-n="50000000">5 crore</button>
+  <button class="num-btn" data-n="1000000000">1 arab</button>
+  <button class="num-btn" data-n="12500000">1.25 crore</button>
+  <input class="custom-inp" id="custInp" placeholder="enter a number" type="number">
 </div>
 <div class="main">
-  <div class="columns">
-    <div class="col india" id="india-col">
-      <div class="col-header">
-        <div><span class="col-flag">&#127470;&#127475;</span><span class="col-system">Indian System</span></div>
-        <div class="col-rule">First comma after <strong>3 digits</strong> from right, then every <strong>2 digits</strong></div>
+  <div class="active-panel">
+    <!-- INDIA -->
+    <div class="sys-panel india" id="panel-india">
+      <div class="sys-header">
+        <span class="sys-flag">🇮🇳</span>
+        <span class="sys-name">Indian System</span>
+        <span class="sys-rule">First comma after <strong>3</strong>, then every <strong>2</strong></span>
       </div>
-      <div class="strip-wrap"><div class="digit-strip" id="india-strip"></div></div>
-      <div class="col-status" id="india-status"><span class="cs-icon">&#128070;</span><span class="cs-text">Click between digits to place commas</span></div>
-      <div class="name-reveal" id="india-name-reveal"><div class="nr-label">Name</div><div class="nr-name" id="india-name"></div></div>
-      <button class="reset-btn" id="india-reset">Clear commas</button>
+      <div class="digit-area">
+        <div class="digit-strip-wrap" id="strip-india"></div>
+        <div class="status-pill" id="status-india"><span id="si-icon">👆</span> <span id="si-text">Click between digits to place commas</span></div>
+        <div class="name-reveal" id="reveal-india"><div class="nr-lbl">Name</div><div class="nr-name" id="name-india"></div></div>
+        <button class="clear-btn" id="clear-india">Clear commas</button>
+      </div>
     </div>
-    <div class="col intl" id="intl-col">
-      <div class="col-header">
-        <div><span class="col-flag">&#127760;</span><span class="col-system">International System</span></div>
-        <div class="col-rule">Comma every <strong>3 digits</strong> from right, consistently</div>
+    <!-- INTL -->
+    <div class="sys-panel intl" id="panel-intl">
+      <div class="sys-header">
+        <span class="sys-flag">🌐</span>
+        <span class="sys-name">International System</span>
+        <span class="sys-rule">Comma every <strong>3</strong> digits</span>
       </div>
-      <div class="strip-wrap"><div class="digit-strip" id="intl-strip"></div></div>
-      <div class="col-status" id="intl-status"><span class="cs-icon">&#128070;</span><span class="cs-text">Click between digits to place commas</span></div>
-      <div class="name-reveal" id="intl-name-reveal"><div class="nr-label">Name</div><div class="nr-name" id="intl-name"></div></div>
-      <button class="reset-btn" id="intl-reset">Clear commas</button>
+      <div class="digit-area">
+        <div class="digit-strip-wrap" id="strip-intl"></div>
+        <div class="status-pill" id="status-intl"><span id="xi-icon">👆</span> <span id="xi-text">Click between digits to place commas</span></div>
+        <div class="name-reveal" id="reveal-intl"><div class="nr-lbl">Name</div><div class="nr-name" id="name-intl"></div></div>
+        <button class="clear-btn" id="clear-intl">Clear commas</button>
+      </div>
     </div>
   </div>
+
   <div class="compare-panel" id="compare-panel">
-    <div class="cp-title">Same number — two names — both correct</div>
-    <div class="cp-row" id="cp-row"></div>
+    <div class="cp-head">Same number — two names — both correct</div>
+    <div class="cp-body" id="cp-body"></div>
     <div class="cp-explain" id="cp-explain"></div>
   </div>
+
   <div class="ref-section">
-    <button class="ref-toggle" id="ref-toggle"><span class="ref-toggle-icon">&#9658;</span> Reference: Indian vs International</button>
+    <button class="ref-toggle" id="ref-toggle"><span class="ref-arrow">▶</span> Reference: Indian vs International place names</button>
     <div class="ref-body" id="ref-body">
       <table class="ref-table"><thead><tr><th>Power</th><th>Indian name</th><th>International name</th></tr></thead><tbody id="ref-tbody"></tbody></table>
     </div>
   </div>
 </div>
+
 <script>
-function sup(n){
-  const m={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
-  return String(n).split('').map(c=>m[c]||c).join('');
-}
+function sup(n){const m={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};return String(n).split('').map(c=>m[c]||c).join('')}
 const IND=[{e:0,n:''},{e:3,n:'Thousand'},{e:5,n:'Lakh'},{e:7,n:'Crore'},{e:9,n:'Arab'},{e:11,n:'Kharab'},{e:13,n:'Neel'}];
 const INTL=[{e:0,n:''},{e:3,n:'Thousand'},{e:6,n:'Million'},{e:9,n:'Billion'},{e:12,n:'Trillion'}];
 const REF=[
@@ -148,138 +220,152 @@ const REF=[
   {exp:7,ind:'1 Crore',intl:'10 Million'},{exp:8,ind:'10 Crore',intl:'100 Million'},
   {exp:9,ind:'1 Arab',intl:'1 Billion'},{exp:10,ind:'10 Arab',intl:'10 Billion'},
   {exp:11,ind:'1 Kharab',intl:'100 Billion'},{exp:12,ind:'10 Kharab',intl:'1 Trillion'},
-  {exp:13,ind:'1 Neel',intl:'10 Trillion'},
 ];
-function fc(v){return v===Math.floor(v)?String(Math.floor(v)):v.toFixed(2).replace(/\.?0+$/,'');}
-function iName(n){for(const r of[...IND].reverse())if(n>=Math.pow(10,r.e)&&r.n)return fc(n/Math.pow(10,r.e))+' '+r.n;return String(n);}
-function xName(n){for(const r of[...INTL].reverse())if(n>=Math.pow(10,r.e)&&r.n)return fc(n/Math.pow(10,r.e))+' '+r.n;return String(n);}
-function iCS(len){const s=new Set();if(len<=3)return s;s.add(len-3);let p=len-3;while(p>2){p-=2;s.add(p);}return s;}
-function xCS(len){const s=new Set();for(let p=len-3;p>0;p-=3)s.add(p);return s;}
+function fc(v){return v===Math.floor(v)?String(Math.floor(v)):v.toFixed(2).replace(/\.?0+$/,'')}
+function iName(n){for(const r of[...IND].reverse())if(n>=Math.pow(10,r.e)&&r.n)return fc(n/Math.pow(10,r.e))+' '+r.n;return String(n)}
+function xName(n){for(const r of[...INTL].reverse())if(n>=Math.pow(10,r.e)&&r.n)return fc(n/Math.pow(10,r.e))+' '+r.n;return String(n)}
+function iCS(len){const s=new Set();if(len<=3)return s;s.add(len-3);let p=len-3;while(p>2){p-=2;s.add(p)}return s}
+function xCS(len){const s=new Set();for(let p=len-3;p>0;p-=3)s.add(p);return s}
+// group index for coloring (which comma-separated group this digit is in)
+function groupIdx(pos,commas,len){const sorted=[...commas].sort((a,b)=>a-b);let grp=0;for(const c of sorted){if(pos>=c)grp++;else break;}return grp}
 
-let cur=10000000,ip=new Set(),xp=new Set(),iS=false,xS=false;
+let cur=10000000,ip=new Set(),xp=new Set(),iSolved=false,xSolved=false;
 
 function buildStrip(sys){
-  const s=String(cur),len=s.length,placed=sys==='india'?ip:xp,correct=sys==='india'?iCS(len):xCS(len);
-  const strip=document.getElementById(sys+'-strip');strip.innerHTML='';
+  const s=String(cur),len=s.length;
+  const placed=sys==='india'?ip:xp;
+  const correct=sys==='india'?iCS(len):xCS(len);
+  const strip=document.getElementById('strip-'+sys);
+  strip.innerHTML='';
+
+  // figure out which placed commas are right (to compute groups)
+  const rightCommas=new Set([...placed].filter(p=>correct.has(p)));
+
   s.split('').forEach((d,i)=>{
     if(i>0){
       const slot=document.createElement('div');
-      slot.className='ds-slot '+(placed.has(i)?'filled':'empty');
-      if(placed.has(i)&&!correct.has(i))slot.classList.add('wrong');
-      const c=document.createElement('span');c.className='ds-comma';c.textContent=',';slot.appendChild(c);
-      const hint=document.createElement('span');hint.className='slot-hint';hint.textContent='comma';slot.appendChild(hint);
+      const isPlaced=placed.has(i),isWrong=isPlaced&&!correct.has(i);
+      slot.className='comma-slot'+(isPlaced?' placed':'')+(isWrong?' wrong':'');
+      const g=document.createElement('span');g.className='comma-glyph';g.textContent=',';slot.appendChild(g);
       slot.addEventListener('click',()=>toggleComma(sys,i));
+      // ghost hint on hover
+      if(!isPlaced)slot.classList.add('ghost');
       strip.appendChild(slot);
     }
-    const dEl=document.createElement('div');dEl.className='ds-digit';dEl.textContent=d;strip.appendChild(dEl);
+    const de=document.createElement('div');
+    const grp=groupIdx(i,rightCommas,len);
+    de.className='digit-el grp-'+grp;
+    if(placed.has(i))de.classList.add('after-comma');
+    de.textContent=d;
+    strip.appendChild(de);
   });
 }
 
 function toggleComma(sys,pos){
   const placed=sys==='india'?ip:xp;
-  if(placed.has(pos))placed.delete(pos);else placed.add(pos);
+  placed.has(pos)?placed.delete(pos):placed.add(pos);
   buildStrip(sys);checkAnswer(sys);
 }
 
 function setStatus(sys,cls,icon,text){
-  const st=document.getElementById(sys+'-status');
-  st.className='col-status'+cls;
-  st.querySelector('.cs-icon').textContent=icon;
-  st.querySelector('.cs-text').textContent=text;
+  const pill=document.getElementById('status-'+sys);
+  pill.className='status-pill '+cls;
+  const iconEl=document.getElementById((sys==='india'?'si':'xi')+'-icon');
+  const textEl=document.getElementById((sys==='india'?'si':'xi')+'-text');
+  iconEl.textContent=icon;textEl.textContent=text;
 }
 
 function checkAnswer(sys){
   const placed=sys==='india'?ip:xp;
   const correct=sys==='india'?iCS(String(cur).length):xCS(String(cur).length);
-  const nr=document.getElementById(sys+'-name-reveal');
+  const rev=document.getElementById('reveal-'+sys);
   const placedArr=[...placed].sort((a,b)=>a-b);
   const correctArr=[...correct].sort((a,b)=>a-b);
   const isExact=placedArr.join(',')===correctArr.join(',');
-  const wrongOnes=placedArr.filter(p=>!correct.has(p));
-  const missingOnes=correctArr.filter(p=>!placed.has(p));
+  const wrong=placedArr.filter(p=>!correct.has(p));
+  const missing=correctArr.filter(p=>!placed.has(p));
+
   if(isExact&&correct.size>0){
     const name=sys==='india'?iName(cur):xName(cur);
-    setStatus(sys,' correct','✓',name);
-    document.getElementById(sys+'-name').textContent=name;
-    nr.classList.add('show');
-    if(sys==='india')iS=true;else xS=true;
-    checkBothSolved();
+    setStatus(sys,'correct','✓',name);
+    document.getElementById('name-'+sys).textContent=name;
+    rev.classList.add('show');
+    if(sys==='india')iSolved=true;else xSolved=true;
+    checkBoth();
   } else if(placed.size===0){
     setStatus(sys,'','👆','Click between digits to place commas');
-    nr.classList.remove('show');
-    if(sys==='india')iS=false;else xS=false;
+    rev.classList.remove('show');
+    if(sys==='india')iSolved=false;else xSolved=false;
     document.getElementById('compare-panel').classList.remove('show');
-  } else if(wrongOnes.length>0){
-    setStatus(sys,' wrong','✗',wrongOnes.length+' comma'+(wrongOnes.length>1?'s':'')+' in wrong place');
-    nr.classList.remove('show');
-    if(sys==='india')iS=false;else xS=false;
-  } else if(missingOnes.length>0){
-    setStatus(sys,' partial','→',missingOnes.length+' more comma'+(missingOnes.length>1?'s':'')+' needed');
-    nr.classList.remove('show');
+  } else if(wrong.length){
+    setStatus(sys,'wrong','✗',wrong.length+' comma'+(wrong.length>1?'s':'')+' in wrong place');
+    rev.classList.remove('show');
+    if(sys==='india')iSolved=false;else xSolved=false;
+  } else if(missing.length){
+    setStatus(sys,'partial','→',missing.length+' more comma'+(missing.length>1?'s':'')+' needed');
+    rev.classList.remove('show');
   } else if(correct.size===0){
     const name=sys==='india'?iName(cur):xName(cur);
-    setStatus(sys,' correct','✓','No commas needed — '+name);
-    document.getElementById(sys+'-name').textContent=name;
-    nr.classList.add('show');
-    if(sys==='india')iS=true;else xS=true;
-    checkBothSolved();
+    setStatus(sys,'correct','✓','No commas needed — '+name);
+    document.getElementById('name-'+sys).textContent=name;
+    rev.classList.add('show');
+    if(sys==='india')iSolved=true;else xSolved=true;
+    checkBoth();
   }
 }
 
-function checkBothSolved(){
-  const iO=document.getElementById('india-status').classList.contains('correct');
-  const xO=document.getElementById('intl-status').classList.contains('correct');
-  if(iO&&xO)showComparison();
+function checkBoth(){
+  if(iSolved&&xSolved)showComparison();
 }
 
 function showComparison(){
   const n=cur,s=String(n),len=s.length;
-  const iC=[...iCS(len)].sort((a,b)=>a-b),xC=[...xCS(len)].sort((a,b)=>a-b);
-  const fw=(digits,commas)=>digits.split('').map((d,i)=>(commas.includes(i)?',':'')+d).join('');
+  const iC=[...iCS(len)].sort((a,b)=>a-b);
+  const xC=[...xCS(len)].sort((a,b)=>a-b);
+  const fw=(str,commas)=>str.split('').map((d,i)=>(commas.includes(i)?',':'')+d).join('');
   const iN=iName(n),xN=xName(n),exp=Math.round(Math.log10(n));
-  const cpRow=document.getElementById('cp-row');
-  cpRow.innerHTML='';
+  const body=document.getElementById('cp-body');body.innerHTML='';
   const indDiv=document.createElement('div');indDiv.className='cp-item india';
-  indDiv.innerHTML='<div class="cpi-sys">Indian</div><div class="cpi-num">'+fw(s,iC)+'</div><div class="cpi-name">'+iN+'</div>';
-  const eq=document.createElement('div');eq.className='cp-equiv';eq.textContent='=';
+  indDiv.innerHTML='<div class="cpi-sys">🇮🇳 Indian</div><div class="cpi-num">'+fw(s,iC)+'</div><div class="cpi-name">'+iN+'</div>';
+  const eq=document.createElement('div');eq.className='cp-eq';eq.textContent='=';
   const intDiv=document.createElement('div');intDiv.className='cp-item intl';
-  intDiv.innerHTML='<div class="cpi-sys">International</div><div class="cpi-num">'+fw(s,xC)+'</div><div class="cpi-name">'+xN+'</div>';
-  cpRow.appendChild(indDiv);cpRow.appendChild(eq);cpRow.appendChild(intDiv);
-  document.getElementById('cp-explain').innerHTML='<strong>Why different names?</strong><br>India: 3 from right, then 2+2+2...<br>World: 3+3+3 all the way.<br>Same value: <strong>10'+sup(exp)+'</strong>.';
+  intDiv.innerHTML='<div class="cpi-sys">🌐 International</div><div class="cpi-num">'+fw(s,xC)+'</div><div class="cpi-name">'+xN+'</div>';
+  body.appendChild(indDiv);body.appendChild(eq);body.appendChild(intDiv);
+  document.getElementById('cp-explain').innerHTML='<strong>Why different?</strong> India groups as 3+2+2+2…; the world groups as 3+3+3…. Same digits, different commas, different names — but same value: <strong>10'+sup(exp)+'</strong>.';
   document.getElementById('compare-panel').classList.add('show');
-  buildRefTable(n);
+  buildRef(n);
 }
 
-function resetGame(sys){
-  if(sys==='india')ip.clear(),iS=false;else xp.clear(),xS=false;
+function resetSys(sys){
+  if(sys==='india'){ip.clear();iSolved=false}else{xp.clear();xSolved=false}
   buildStrip(sys);
   setStatus(sys,'','👆','Click between digits to place commas');
-  document.getElementById(sys+'-name-reveal').classList.remove('show');
+  document.getElementById('reveal-'+sys).classList.remove('show');
   document.getElementById('compare-panel').classList.remove('show');
 }
 
 function loadNumber(n){
-  cur=n;ip.clear();xp.clear();iS=false;xS=false;
+  cur=n;ip.clear();xp.clear();iSolved=false;xSolved=false;
   buildStrip('india');buildStrip('intl');
   ['india','intl'].forEach(sys=>{
     setStatus(sys,'','👆','Click between digits to place commas');
-    document.getElementById(sys+'-name-reveal').classList.remove('show');
+    document.getElementById('reveal-'+sys).classList.remove('show');
   });
   document.getElementById('compare-panel').classList.remove('show');
   const len=String(Math.round(n)).length;
   if(len<=3){
     ['india','intl'].forEach(sys=>{
       const name=sys==='india'?iName(n):xName(n);
-      setStatus(sys,' correct','✓','No commas needed — '+name);
-      document.getElementById(sys+'-name').textContent=name;
-      document.getElementById(sys+'-name-reveal').classList.add('show');
+      setStatus(sys,'correct','✓','No commas needed — '+name);
+      document.getElementById('name-'+sys).textContent=name;
+      document.getElementById('reveal-'+sys).classList.add('show');
     });
-    iS=true;xS=true;showComparison();
+    iSolved=true;xSolved=true;showComparison();
   }
-  buildRefTable(n);
+  buildRef(n);
 }
 
-function buildRefTable(highlight){
+function buildRef(highlight){
   const tbody=document.getElementById('ref-tbody');tbody.innerHTML='';
   const hlExp=Math.round(Math.log10(highlight));
   REF.forEach(r=>{
@@ -291,20 +377,18 @@ function buildRefTable(highlight){
 }
 
 document.getElementById('ref-toggle').addEventListener('click',()=>{
-  const tog=document.getElementById('ref-toggle'),body=document.getElementById('ref-body');
-  tog.classList.toggle('open');body.classList.toggle('show');
+  document.getElementById('ref-toggle').classList.toggle('open');
+  document.getElementById('ref-body').classList.toggle('show');
 });
-document.getElementById('india-reset').addEventListener('click',()=>resetGame('india'));
-document.getElementById('intl-reset').addEventListener('click',()=>resetGame('intl'));
-document.querySelectorAll('.num-btn').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    document.querySelectorAll('.num-btn').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');loadNumber(+btn.dataset.n);
-  });
-});
+document.getElementById('clear-india').addEventListener('click',()=>resetSys('india'));
+document.getElementById('clear-intl').addEventListener('click',()=>resetSys('intl'));
+document.querySelectorAll('.num-btn').forEach(btn=>{btn.addEventListener('click',()=>{
+  document.querySelectorAll('.num-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');loadNumber(+btn.dataset.n);
+})});
 document.getElementById('custInp').addEventListener('input',e=>{
   const v=parseFloat(e.target.value);
-  if(!isNaN(v)&&v>=100&&v<1e18){
+  if(!isNaN(v)&&v>=100&&v<1e16){
     document.querySelectorAll('.num-btn').forEach(b=>b.classList.remove('active'));
     loadNumber(Math.round(v));
   }
